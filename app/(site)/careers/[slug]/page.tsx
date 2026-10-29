@@ -24,7 +24,7 @@ type JobPageProps = {
 };
 
 // Open roles are prerendered; roles added later render on first visit.
-// Admin job changes revalidate everything under /careers.
+// Admin job changes revalidate the whole site.
 export async function generateStaticParams() {
   const jobs = await listOpenJobs();
   return jobs.map((job) => ({ slug: job.slug }));

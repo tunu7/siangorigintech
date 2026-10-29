@@ -20,10 +20,11 @@ function lines(formData: FormData, key: string) {
     .slice(0, 50);
 }
 
+// Cache tags follow the route files, so "/careers" with type "layout"
+// misses pages inside the (site) group. Refresh the whole site instead,
+// which also covers the sitemap and admin.
 function revalidateJobs() {
-  revalidatePath("/careers", "layout");
-  revalidatePath("/sitemap.xml");
-  revalidatePath("/admin", "layout");
+  revalidatePath("/", "layout");
 }
 
 export async function saveJob(

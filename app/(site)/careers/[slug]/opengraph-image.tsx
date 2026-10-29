@@ -6,7 +6,7 @@ export const size = ogSize;
 export const contentType = ogContentType;
 export const alt = "Open role at Siang Origin Technologies";
 
-// Prerendered with the job pages; admin job changes revalidate /careers.
+// Prerendered with the job pages; admin job changes revalidate the site.
 export async function generateStaticParams() {
   const jobs = await listOpenJobs();
   return jobs.map((job) => ({ slug: job.slug }));
