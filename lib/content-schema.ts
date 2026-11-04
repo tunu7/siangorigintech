@@ -63,7 +63,7 @@ const defaults = {
   settings: {
     name: "Siang Origin Technologies",
     shortName: "Siang Origin",
-    tagline: "Digital marketing, design & technology studio",
+    tagline: "Mobile apps, websites, AI and digital marketing — built for growth.",
     location: "Itanagar, Arunachal Pradesh",
     contactEmail: "hello@siangorigin.com",
     careersEmail: "careers@siangorigin.com",
@@ -77,31 +77,38 @@ const defaults = {
     navCta: "Start a project",
     navCtaHref: "/contact",
     metaDescription:
-      "Digital marketing, SEO, branding, video, websites, software and AI automation from Itanagar, Arunachal Pradesh — one team for local and international businesses.",
+      "Siang Origin builds mobile apps, custom websites, AI agents, workflow automations and digital marketing campaigns for businesses in Itanagar, Arunachal Pradesh and worldwide.",
     keywords: [
       "Siang Origin Technologies",
-      "digital marketing agency",
-      "SEO services",
+      "mobile app development",
+      "iOS app development",
+      "Android app development",
+      "custom website development",
+      "web application development",
+      "CRM development",
+      "ERP development",
+      "3D website",
+      "dashboard development",
+      "digital marketing",
+      "SEO",
       "local SEO",
       "Google Ads",
       "Meta Ads",
-      "social media management",
-      "branding agency",
-      "video production",
-      "website development",
-      "e-commerce development",
-      "Shopify",
-      "app development",
-      "software development",
-      "SaaS development",
-      "AI automation",
-      "AI chatbots",
+      "motion graphics",
+      "video production Itanagar",
+      "Reels",
+      "graphic design",
+      "AI agent",
+      "agentic AI",
+      "workflow automation",
       "WhatsApp automation",
+      "Telegram automation",
+      "bulk email",
+      "bulk WhatsApp",
       "n8n automation",
-      "3D animation",
-      "AR VR development",
-      "digital marketing agency in Arunachal Pradesh",
+      "app development in Arunachal Pradesh",
       "website development in Itanagar",
+      "digital marketing Itanagar",
       "Itanagar",
       "Arunachal Pradesh",
       "Northeast India",
@@ -111,35 +118,35 @@ const defaults = {
     bingVerification: "",
     ctaTitle: "Let's build what's next for your business.",
     ctaText:
-      "Tell us where you are and where you want to be. You'll get honest advice, a clear plan and a reply from a real person on our team.",
+      "Tell us what you need — an app, a website, more customers or a smarter way to work. You'll get honest advice, a clear plan and a reply from a real person.",
     ctaButton: "Start a conversation",
   },
   home: {
-    heroBadge: "Digital growth & technology studio",
-    heroTitle: "Marketing, design, software and AI —",
-    heroHighlight: "one team, built for growth.",
+    heroBadge: "Apps · Websites · AI · Digital Marketing",
+    heroTitle: "Technology and marketing —",
+    heroHighlight: "built to grow your business.",
     heroText:
-      "Siang Origin is a full-service digital studio from Arunachal Pradesh. We help local businesses and international brands get found, win customers and run smarter — with strategy, creative and engineering working as one.",
+      "Siang Origin builds mobile apps, custom websites, AI agents, workflow automations and digital marketing campaigns. One team. Clear results. From Itanagar, for businesses everywhere.",
     heroPrimaryCta: "Start a project",
     heroSecondaryCta: "Explore services",
     heroPanelTitle: "What we do",
     marquee: [
-      "SEO & local SEO",
-      "Google Ads",
-      "Meta Ads",
-      "Social media",
-      "Brand identity",
-      "Video & Reels",
-      "3D & CGI",
-      "Websites",
-      "E-commerce",
       "Mobile apps",
-      "SaaS",
+      "iOS & Android",
+      "Custom websites",
+      "CRM & ERP systems",
+      "3D websites",
+      "Dashboards",
+      "Digital marketing",
+      "Google & Meta Ads",
+      "Motion graphics",
+      "Videography",
+      "Reels & social",
       "AI agents",
-      "WhatsApp automation",
-      "n8n workflows",
-      "Analytics",
-      "Cloud & DevOps",
+      "WhatsApp AI",
+      "Workflow automation",
+      "Bulk email",
+      "Bulk WhatsApp",
     ],
     audienceEyebrow: "Who we work with",
     audienceTitle: "Rooted in Arunachal. Working with the world.",
@@ -147,49 +154,49 @@ const defaults = {
       {
         title: "Local businesses",
         description:
-          "Shops, restaurants, hotels, clinics, schools and startups across Itanagar and Northeast India. We help you show up on Google Maps, fill your calendar with real enquiries and look as good online as you are in person.",
+          "Shops, restaurants, hotels, clinics, schools and startups across Itanagar and Northeast India. We build your app or website, run your digital marketing and set up automations so you spend less time on repetitive tasks.",
         items:
-          "Local SEO & Google Business Profile, Social media & Reels, Websites that bring enquiries, Google & Meta Ads",
+          "Custom websites & apps, Digital marketing & ads, WhatsApp automation, Bulk messaging campaigns",
       },
       {
-        title: "International clients",
+        title: "Growing companies",
         description:
-          "Founders, agencies and growing brands across India and abroad. Senior-quality strategy, design, development and AI work — delivered remotely, documented properly and priced competitively.",
+          "Founders and growing brands across India and internationally. Senior-quality mobile apps, AI agents, workflow automations and marketing delivered remotely, documented properly and priced competitively.",
         items:
-          "Remote-first collaboration, Clear scopes and milestones, Regular written updates, Long-term partnerships",
+          "Mobile app development, Custom software & dashboards, AI agents & automation, Digital marketing at scale",
       },
     ],
     servicesEyebrow: "Services",
-    servicesTitle: "Four jobs every business has to get right.",
+    servicesTitle: "Six services that move the needle.",
     servicesText:
-      "Earn trust, win customers, run on solid systems and keep getting smarter. Our twelve services are organised around those four jobs — use one, or let one team handle all of them.",
+      "Build products customers use, bring them in with great marketing, and run your business smarter with AI. Six focused services — use one, or let one team handle everything.",
     servicesLink: "View all services",
     goalsEyebrow: "Where to start",
-    goalsTitle: "Tell us the goal. We'll assemble the team.",
+    goalsTitle: "Tell us the goal. We'll build the solution.",
     goals: [
       {
-        title: "Launch a new brand",
+        title: "Launch an app or website",
         description:
-          "Name, logo, identity, website and launch content — everything you need to open your doors, online and off.",
-        items: "Branding & Design, Website Development, Creative Production",
+          "Mobile apps for iOS and Android, custom websites, CRMs, ERPs, 3D sites and dashboards — built properly from the start.",
+        items: "Mobile Applications, Custom Website Development",
       },
       {
-        title: "Get more leads & sales",
+        title: "Get more customers",
         description:
-          "Search, paid ads, funnels and follow-up that turn attention into enquiries — and enquiries into revenue.",
-        items: "Digital Marketing, Sales & Growth, Analytics & Data",
+          "SEO, Google Ads, Meta Ads, social media, Reels, motion graphics, videography and graphic design — campaigns that bring real results.",
+        items: "Digital Marketing, Bulk Email & WhatsApp",
       },
       {
-        title: "Sell online",
+        title: "Work smarter with AI",
         description:
-          "A fast, well-merchandised store with the ads, listings and retention marketing to keep orders coming.",
-        items: "E-commerce & Online Business, Digital Marketing, Creative Production",
+          "AI agents that answer customers around the clock, automate lead qualification, and connect your tools so your team focuses on what matters.",
+        items: "Custom Agentic AI, Workflow Automation",
       },
       {
-        title: "Automate & scale",
+        title: "Reach customers at scale",
         description:
-          "AI agents, WhatsApp bots, CRMs and custom software that take repetitive work off your team's plate.",
-        items: "AI & Automation, Software Development, Cloud & IT",
+          "Managed bulk email and WhatsApp campaigns with segmentation, templates and reporting — turn your contact list into a growth channel.",
+        items: "Bulk Email & WhatsApp, Digital Marketing",
       },
     ],
     workEyebrow: "Selected work",
@@ -284,214 +291,129 @@ const defaults = {
   },
   services: {
     metaDescription:
-      "Brand, growth, technology and AI services from Siang Origin Technologies — digital marketing, creative production, websites, software, automation, cloud and consulting.",
+      "Mobile apps, custom websites, digital marketing, AI agents, workflow automation and bulk messaging from Siang Origin Technologies — Itanagar, Arunachal Pradesh.",
     eyebrow: "Services",
-    title: "Twelve services. Four jobs. One team.",
+    title: "Six services. Built to grow your business.",
     intro:
-      "Every business has to earn trust, win customers, run on solid systems and keep getting smarter. Our twelve services are organised around those four jobs — so you can see exactly where each one fits, and what to fix first.",
+      "Build products your customers use, bring them in with great marketing, and run your business smarter with AI. Six focused services — use one or let one team handle everything.",
     pillars: [
       {
         key: "brand",
-        title: "Brand",
-        question: "How do people see you?",
+        title: "Build",
+        question: "What are you building?",
         description:
-          "Before anyone buys, they decide whether to trust you. Identity, design and content that make you recognisable and credible.",
+          "Mobile apps and custom websites engineered for real users and built to last — no templates, no shortcuts.",
       },
       {
         key: "growth",
-        title: "Growth",
-        question: "How do customers find and choose you?",
+        title: "Grow",
+        question: "How do customers find you?",
         description:
-          "Attention, conversion and retention — the marketing, sales and data systems that turn strangers into repeat customers.",
+          "Digital marketing, content and outreach that bring in qualified customers — not just clicks.",
       },
       {
         key: "technology",
-        title: "Technology",
-        question: "What does your business run on?",
-        description:
-          "The websites, software and infrastructure your customers and team use every day — fast, secure and built to scale.",
+        title: "",
+        question: "",
+        description: "",
       },
       {
         key: "intelligence",
-        title: "Intelligence",
-        question: "How does your business get smarter?",
+        title: "Automate",
+        question: "How do you work smarter?",
         description:
-          "AI, automation and expert guidance that remove repetitive work and help your team make better decisions.",
+          "AI agents and automated workflows that remove repetitive work and let your team focus on what matters.",
       },
     ],
     categories: [
       {
         pillar: "brand",
-        icon: "pen",
-        title: "Branding & Design",
-        summary: "A brand people remember.",
+        icon: "code",
+        title: "Mobile Applications",
+        summary: "Apps your customers actually use.",
         description:
-          "Strategic identities with the logo, guidelines and collateral to keep every touchpoint consistent — from business cards to packaging to pitch decks.",
+          "iOS and Android apps built with React Native or Flutter — from a first MVP to a full product. We handle design, development, testing and App Store submission.",
         items:
-          "Logo design, Brand identity, Brand guidelines, Packaging, Presentations, Marketing collateral",
+          "iOS app development, Android app development, React Native, Flutter, UI/UX design, MVP build, App Store submission, Post-launch support",
         outcomes:
-          "A distinctive and consistent identity, Guidelines your team can actually use, Ready-made assets for print and digital, A brand that looks as good as your work",
+          "A polished app on both platforms, Fast performance on any device, Clean code you own outright, A clear roadmap from MVP to full product",
         idealFor:
-          "New businesses getting ready to launch, and established ones whose look no longer matches the quality of what they do.",
+          "Founders launching a mobile product, and businesses that need an app for their customers or team.",
       },
       {
         pillar: "brand",
-        icon: "clapperboard",
-        title: "Creative Production",
-        summary: "Content that stops the scroll.",
+        icon: "monitor",
+        title: "Custom Website Development",
+        summary: "Websites and web apps built right.",
         description:
-          "Photography, video, motion and 3D that make your brand impossible to ignore — produced for Reels, YouTube, ads, websites and commercials.",
+          "Business websites, 3D websites, CRMs, ERPs, dashboards, portals and web applications — custom-built for your workflow, not bent from a template.",
         items:
-          "Graphic design, Photography, Videography, Video editing, Reels, YouTube content, Motion graphics, 2D animation, 3D modelling, CGI, Product visualisation, Commercial production",
+          "Business websites, 3D websites, CRM development, ERP development, Dashboards, Customer portals, Web applications, E-commerce, UI/UX design",
         outcomes:
-          "A steady pipeline of on-brand content, Video and visuals made for each platform, Product imagery that sells without a showroom, Assets you can reuse across ads and social",
+          "A fast, secure website or system, Built exactly to your specification, Easy for your team to use, Architecture that scales as you grow",
         idealFor:
-          "Brands that need regular, high-quality content for social, ads and launches — without hiring an in-house production team.",
+          "Businesses that need more than a template — custom tools, complex workflows or a site that stands out.",
       },
       {
         pillar: "growth",
         icon: "megaphone",
         title: "Digital Marketing",
-        summary: "Get found, get chosen, get results.",
+        summary: "More customers. Better results.",
         description:
-          "Data-led campaigns across search and social that bring in qualified customers — not just clicks. We plan, run and optimise everything from local SEO to international paid media.",
+          "SEO, Google Ads, Meta Ads, social media management, Reels, motion graphics, video production and graphic design — everything you need to get found and chosen.",
         items:
-          "Digital strategy, SEO, Local SEO, Google Ads, Meta Ads, Paid social & display, Social media management, Content marketing, Influencer marketing, Lead generation",
+          "SEO & local SEO, Google Ads, Meta Ads, Social media management, Reels & short-form video, Motion graphics, Videography, Video editing, Graphic design, Content creation",
         outcomes:
-          "More qualified enquiries and sales, Higher visibility on Google and Maps, Lower cost per lead over time, Clear monthly reporting",
+          "More qualified leads and enquiries, Higher Google and Maps visibility, On-brand content for every platform, Clear monthly reporting",
         idealFor:
-          "Local businesses that want more calls and walk-ins, and growing brands ready to scale demand in new markets.",
-      },
-      {
-        pillar: "growth",
-        icon: "trending",
-        title: "Sales & Growth",
-        summary: "Turn interest into revenue.",
-        description:
-          "Funnels, CRM pipelines and follow-up campaigns that capture every lead, nurture it properly and bring past customers back.",
-        items:
-          "Sales funnels, CRM setup, Email marketing, Nurture campaigns, Customer acquisition, Retargeting",
-        outcomes:
-          "No more leads slipping through the cracks, Follow-up that runs itself but feels personal, More repeat and referral business, A pipeline you can forecast",
-        idealFor:
-          "Businesses getting enquiries but not converting enough of them — or losing touch with customers after the first sale.",
+          "Local businesses that want more calls and walk-ins, and growing brands that need consistent content and paid traffic.",
       },
       {
         pillar: "growth",
         icon: "cart",
-        title: "E-commerce & Online Business",
-        summary: "Sell more, on your store and beyond.",
+        title: "Bulk Email & WhatsApp",
+        summary: "Reach thousands. Spend less.",
         description:
-          "Shopify and WooCommerce stores, optimised marketplace listings and retention programmes that grow order value and repeat purchases.",
+          "Managed bulk email and bulk WhatsApp campaigns with audience segmentation, branded templates, scheduling and reporting — turn your contact list into a revenue channel.",
         items:
-          "Shopify, WooCommerce, Product listings, Marketplace optimisation, Retention marketing",
+          "Bulk email campaigns, Bulk WhatsApp campaigns, Audience segmentation, Template design, Campaign scheduling, Delivery reporting, List management",
         outcomes:
-          "A fast store customers trust, Listings that rank and convert on marketplaces, Higher order value and repeat purchases, Operations that scale with demand",
+          "Campaigns sent to thousands in minutes, Higher open and response rates, Segmented audiences for relevant messages, Clear reporting on every send",
         idealFor:
-          "Brands selling online for the first time, and established sellers ready to grow beyond a single channel.",
-      },
-      {
-        pillar: "growth",
-        icon: "chart",
-        title: "Analytics & Data",
-        summary: "Know exactly what's working.",
-        description:
-          "Clean tracking, clear dashboards and honest attribution, so every decision about your marketing and product is backed by data.",
-        items:
-          "Google Analytics, Tracking setup, Dashboards, Attribution, Reporting, A/B testing",
-        outcomes:
-          "Tracking you can trust, One dashboard for the numbers that matter, Clear answers on which channels pay off, Decisions backed by evidence",
-        idealFor:
-          "Teams spending on marketing or product without a clear picture of what's actually working.",
-      },
-      {
-        pillar: "technology",
-        icon: "monitor",
-        title: "Website Development",
-        summary: "Websites that load fast and sell.",
-        description:
-          "Business websites and landing pages designed around your customers and built to convert — easy for your team to update and simple to grow.",
-        items:
-          "Business websites, Landing pages, UI/UX design, CMS, Conversion optimisation, Website maintenance",
-        outcomes:
-          "A fast mobile-first website, More enquiries from the same traffic, Easy updates without a developer, SEO foundations built in",
-        idealFor:
-          "Businesses that need a first website, a redesign that finally converts, or a campaign landing page live quickly.",
-      },
-      {
-        pillar: "technology",
-        icon: "code",
-        title: "Software Development",
-        summary: "Custom software, built to scale.",
-        description:
-          "Web apps, mobile apps and SaaS platforms engineered for real users and real load — from a first MVP to CRM, ERP and marketplace systems that run your business.",
-        items:
-          "Web apps, Mobile apps, SaaS, Custom software, CRM, ERP, Marketplaces, APIs, Dashboards",
-        outcomes:
-          "Software shaped around your workflow, Architecture that scales from day one, Clean and documented code you own, Ongoing support and improvements",
-        idealFor:
-          "Founders launching a product, and businesses outgrowing spreadsheets and off-the-shelf tools.",
-      },
-      {
-        pillar: "technology",
-        icon: "glasses",
-        title: "Advanced Technology",
-        summary: "Immersive experiences that impress.",
-        description:
-          "AR/VR, interactive 3D and architectural visualisation that let customers explore products and spaces before they exist — online, in showrooms and on screens.",
-        items:
-          "AR/VR, Interactive 3D, Architectural visualisation, Digital signage, Immersive experiences",
-        outcomes:
-          "Products customers can explore in 3D, Spaces that sell before they're built, Memorable showroom and event experiences, Content that stands apart from competitors",
-        idealFor:
-          "Real estate, architecture, retail, tourism and brands launching products that deserve more than a photo.",
-      },
-      {
-        pillar: "technology",
-        icon: "cloud",
-        title: "Cloud & IT",
-        summary: "Reliable, secure infrastructure.",
-        description:
-          "Hosting, deployments and the everyday IT that keeps a modern business running — set up properly, monitored and backed up.",
-        items:
-          "Hosting, Deployment, CI/CD, Integrations, Business email, Backups, Security hardening, Infrastructure management",
-        outcomes:
-          "Fast and reliable hosting, Safe and automated deployments, Regular backups and a recovery plan, Hardened security and monitoring",
-        idealFor:
-          "Businesses that depend on their website, apps or email and can't afford downtime or data loss.",
+          "Businesses with a customer list ready to be used — product launches, promotions, announcements and re-engagement.",
       },
       {
         pillar: "intelligence",
         icon: "bot",
-        title: "AI & Automation",
-        summary: "Put repetitive work on autopilot.",
+        title: "Custom Agentic AI",
+        summary: "AI that works while you sleep.",
         description:
-          "AI agents, chatbots and automated workflows that answer customers around the clock, qualify leads and connect your tools — so your team can focus on work that matters.",
+          "Custom AI agents, chatbots and voice agents for WhatsApp, Telegram, your website or your internal tools — built for your exact use case, not a generic template.",
         items:
-          "AI agents, Chatbots, Voice agents, WhatsApp automation, Workflow automation, n8n integrations, CRM automation, Custom AI solutions",
+          "AI agents, WhatsApp AI chatbots, Telegram bots, Voice agents, Lead qualification bots, Customer support AI, Internal AI tools, LLM integrations",
         outcomes:
-          "Instant replies to customers at any hour, Manual work removed from every week, Leads qualified and routed automatically, Tools that finally talk to each other",
+          "Instant replies to customers at any hour, Leads qualified and routed automatically, Repetitive questions handled without staff, Custom AI shaped around your workflow",
         idealFor:
-          "Teams buried in repetitive messages, data entry and follow-ups — and businesses ready to put AI to practical use.",
+          "Businesses drowning in repetitive customer messages, and teams that want to put AI to practical, measurable use.",
       },
       {
         pillar: "intelligence",
-        icon: "graduation",
-        title: "Consulting & Training",
-        summary: "Expert guidance for your next move.",
+        icon: "trending",
+        title: "Workflow Automation",
+        summary: "Connect your tools. Remove the manual work.",
         description:
-          "Audits, roadmaps and hands-on training that help your team adopt digital tools and AI with confidence — and get real value from them quickly.",
+          "n8n-powered automations that connect your website, WhatsApp, Telegram, CRM and other tools — so data flows and tasks happen without anyone touching a keyboard.",
         items:
-          "Digital transformation, Marketing audits, Business consulting, AI implementation, Team training",
+          "n8n automation, WhatsApp automation, Telegram automation, Website automations, CRM integrations, API integrations, Notification workflows, Data pipeline automation",
         outcomes:
-          "A clear and prioritised digital roadmap, An honest audit of what's working, A team confident with new tools and AI, Faster adoption with fewer costly mistakes",
+          "Hours of manual work removed every week, Tools that talk to each other seamlessly, Fewer errors from copy-paste and hand-offs, Automations you own and can modify",
         idealFor:
-          "Owners and leadership teams planning a digital shift, and teams who need hands-on training to adopt new tools.",
+          "Teams wasting time on repetitive tasks between systems — and businesses ready to run leaner without hiring more people.",
       },
     ],
     ctaTitle: "Not sure where to start?",
     ctaText:
-      "Tell us what you're trying to achieve. We'll recommend the right mix — and tell you honestly if you don't need us.",
+      "Tell us what you're trying to achieve. We'll recommend the right service — and tell you honestly if something else would serve you better.",
   },
   about: {
     metaDescription:
