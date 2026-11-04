@@ -417,42 +417,42 @@ const defaults = {
   },
   about: {
     metaDescription:
-      "Siang Origin Technologies is a full-service digital studio in Itanagar, Arunachal Pradesh, helping local and international businesses grow through marketing, design, software and AI.",
+      "Siang Origin Technologies builds mobile apps, websites, AI agents, workflow automations and digital marketing campaigns from Itanagar, Arunachal Pradesh.",
     eyebrow: "Studio",
     title: "Local roots. Global ambition.",
     intro:
-      "Siang Origin Technologies is a full-service digital studio based in Itanagar, Arunachal Pradesh. We bring marketing, creative, software and AI together in one team — for businesses in our region and clients around the world.",
+      "Siang Origin Technologies is a technology and marketing company based in Itanagar, Arunachal Pradesh. We build apps, websites and AI systems — and run the marketing that fills them with customers.",
     whoLabel: "Who we are",
     whoParagraphs: [
-      "We started Siang Origin to give businesses one partner for everything digital — instead of a different agency for every problem.",
-      "Our team covers the full journey: strategy, branding, content, websites, software, automation and the marketing that brings it all to market. Because it's one team, nothing gets lost between hand-offs.",
-      "We work with shop owners and startups in Northeast India and with founders and brands across India and abroad. The standard is the same for both: clear communication, honest advice and work we're proud to put our name on.",
+      "We started Siang Origin to give businesses one reliable partner for building and growing — instead of a different vendor for every problem.",
+      "Our team builds mobile apps, custom websites, AI agents and workflow automations, and runs digital marketing campaigns that bring in real customers. Because it's one team, nothing gets lost between hand-offs.",
+      "We work with businesses across Northeast India and with founders and brands internationally. The standard is the same for both: clear communication, honest advice and work we're proud to put our name on.",
     ],
     whatLabel: "What we do",
     thinkLabel: "Principles",
     thinkTitle: "Start with the goal. Build only what moves it.",
     thinkText:
-      "Every engagement begins with your numbers — leads, sales, hours saved — not a list of deliverables. Then we design the simplest mix of marketing, creative and technology that gets you there, and measure it honestly.",
+      "Every engagement begins with your numbers — leads, sales, hours saved — not a list of deliverables. Then we build the simplest combination of technology and marketing that gets you there, and measure it honestly.",
     journeyLabel: "Where we're headed",
     journeyTitle: "From Arunachal, for the world.",
     journeyText:
-      "We're building a studio that proves world-class digital work can come from anywhere — creating opportunities for local talent while helping businesses everywhere grow.",
+      "We're building a company that proves world-class technology and marketing work can come from anywhere — creating opportunities for local talent while helping businesses everywhere grow.",
   },
   work: {
     metaDescription:
-      "Selected websites, products, campaigns and creative work by Siang Origin Technologies for local and international clients.",
+      "Selected apps, websites, automations and marketing campaigns by Siang Origin Technologies for local and international clients.",
     eyebrow: "Work",
     title: "Selected projects.",
     intro:
-      "Websites, products, campaigns and creative we have made with our partners — and a few ventures of our own.",
+      "Apps, websites, AI systems and marketing campaigns we have built with our clients — and a few ventures of our own.",
   },
   careers: {
     metaDescription:
-      "Open roles at Siang Origin Technologies — marketing, design, video, development and AI careers in Itanagar, Arunachal Pradesh.",
+      "Open roles at Siang Origin Technologies — mobile development, web development, digital marketing, AI and automation careers in Itanagar, Arunachal Pradesh.",
     eyebrow: "Careers",
     title: "Build with us.",
     intro:
-      "We're a growing team of marketers, designers, creators, developers and AI builders. If you care about craft and want real ownership over meaningful work, we'd like to hear from you.",
+      "We're a growing team of developers, marketers, AI engineers and automation specialists. If you care about craft and want real ownership over meaningful work, we'd like to hear from you.",
     listTitle: "Open roles",
     emptyText:
       "There are no open roles right now — but we are always glad to hear from exceptional people.",
@@ -463,11 +463,11 @@ const defaults = {
   },
   contact: {
     metaDescription:
-      "Contact Siang Origin Technologies about digital marketing, branding, websites, software or AI automation for your business.",
+      "Contact Siang Origin Technologies about mobile apps, website development, digital marketing, AI agents or workflow automation for your business.",
     eyebrow: "Contact",
-    title: "Let's grow something together.",
+    title: "Let's build something together.",
     intro:
-      "Tell us about your business and what you'd like to achieve — more customers, a new website, a stronger brand or a smarter way of working. We'll reply with honest advice and clear next steps.",
+      "Tell us what you need — an app, a website, more customers, an AI agent or a smarter way to work. We'll reply with honest advice and clear next steps.",
     messageLabel: "How can we help?",
     messagePlaceholder:
       "What do you need help with? Share your goals, timeline and budget if you have one.",

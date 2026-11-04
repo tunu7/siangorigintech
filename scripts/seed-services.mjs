@@ -373,8 +373,75 @@ const services = {
     "Tell us what you're trying to achieve. We'll recommend the right service — and tell you honestly if something else would serve you better.",
 };
 
+const about = {
+  metaDescription:
+    "Siang Origin Technologies builds mobile apps, websites, AI agents, workflow automations and digital marketing campaigns from Itanagar, Arunachal Pradesh.",
+  eyebrow: "Studio",
+  title: "Local roots. Global ambition.",
+  intro:
+    "Siang Origin Technologies is a technology and marketing company based in Itanagar, Arunachal Pradesh. We build apps, websites and AI systems — and run the marketing that fills them with customers.",
+  whoLabel: "Who we are",
+  whoParagraphs: [
+    "We started Siang Origin to give businesses one reliable partner for building and growing — instead of a different vendor for every problem.",
+    "Our team builds mobile apps, custom websites, AI agents and workflow automations, and runs digital marketing campaigns that bring in real customers. Because it's one team, nothing gets lost between hand-offs.",
+    "We work with businesses across Northeast India and with founders and brands internationally. The standard is the same for both: clear communication, honest advice and work we're proud to put our name on.",
+  ],
+  whatLabel: "What we do",
+  thinkLabel: "Principles",
+  thinkTitle: "Start with the goal. Build only what moves it.",
+  thinkText:
+    "Every engagement begins with your numbers — leads, sales, hours saved — not a list of deliverables. Then we build the simplest combination of technology and marketing that gets you there, and measure it honestly.",
+  journeyLabel: "Where we're headed",
+  journeyTitle: "From Arunachal, for the world.",
+  journeyText:
+    "We're building a company that proves world-class technology and marketing work can come from anywhere — creating opportunities for local talent while helping businesses everywhere grow.",
+};
+
+const work = {
+  metaDescription:
+    "Selected apps, websites, automations and marketing campaigns by Siang Origin Technologies for local and international clients.",
+  eyebrow: "Work",
+  title: "Selected projects.",
+  intro:
+    "Apps, websites, AI systems and marketing campaigns we have built with our clients — and a few ventures of our own.",
+};
+
+const careers = {
+  metaDescription:
+    "Open roles at Siang Origin Technologies — mobile development, web development, digital marketing, AI and automation careers in Itanagar, Arunachal Pradesh.",
+  eyebrow: "Careers",
+  title: "Build with us.",
+  intro:
+    "We're a growing team of developers, marketers, AI engineers and automation specialists. If you care about craft and want real ownership over meaningful work, we'd like to hear from you.",
+  listTitle: "Open roles",
+  emptyText:
+    "There are no open roles right now — but we are always glad to hear from exceptional people.",
+  openEyebrow: "Open application",
+  openTitle: "Don't see the right role?",
+  openText:
+    "Send a short note about yourself and the work you would like to do, with your CV attached.",
+};
+
+const contact = {
+  metaDescription:
+    "Contact Siang Origin Technologies about mobile apps, website development, digital marketing, AI agents or workflow automation for your business.",
+  eyebrow: "Contact",
+  title: "Let's build something together.",
+  intro:
+    "Tell us what you need — an app, a website, more customers, an AI agent or a smarter way to work. We'll reply with honest advice and clear next steps.",
+  messageLabel: "How can we help?",
+  messagePlaceholder:
+    "What do you need help with? Share your goals, timeline and budget if you have one.",
+  successTitle: "Thank you — message received.",
+  successText: "We read every message personally and will be in touch shortly.",
+};
+
 console.log("Seeding site_content...\n");
 await upsert("settings", settings);
 await upsert("home", home);
 await upsert("services", services);
+await upsert("about", about);
+await upsert("work", work);
+await upsert("careers", careers);
+await upsert("contact", contact);
 console.log("\nDone.");
