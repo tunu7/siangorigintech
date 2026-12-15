@@ -5,22 +5,27 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Logo from "@/app/components/Logo";
 import {
-  Briefcase,
+    Briefcase,
+  CheckSquare,
   ExternalLink,
   FileText,
   FolderKanban,
+  Kanban,
   LayoutDashboard,
+  LineChart,
   LogOut,
   Mail,
   Menu,
   Settings2,
+  UserRound,
   Users,
+  UsersRound,
   X,
   type LucideIcon,
 } from "lucide-react";
 import { signOut } from "../actions";
 
-type Counts = { applications: number; enquiries: number };
+type Counts = { applications: number; enquiries: number; tasks: number };
 
 type Item = {
   href: string;
@@ -38,6 +43,44 @@ const groups: { label?: string; items: Item[] }[] = [
         label: "Overview",
         icon: LayoutDashboard,
         match: (p) => p === "/admin",
+      },
+    ],
+  },
+  {
+    label: "CRM",
+    items: [
+      {
+        href: "/admin/crm",
+        label: "Business overview",
+        icon: LineChart,
+        match: (p) => p === "/admin/crm",
+      },
+      {
+        href: "/admin/crm/pipeline",
+        label: "Pipeline",
+        icon: Kanban,
+        match: (p) =>
+          p.startsWith("/admin/crm/pipeline") ||
+          p.startsWith("/admin/crm/deals"),
+      },
+      {
+        href: "/admin/crm/contacts",
+        label: "Contacts",
+        icon: UserRound,
+        match: (p) => p.startsWith("/admin/crm/contacts"),
+      },
+      {
+        href: "/admin/crm/tasks",
+        label: "Tasks",
+        icon: CheckSquare,
+        count: "tasks",
+        match: (p) => p.startsWith("/admin/crm/tasks"),
+      },
+      {
+        href: "/admin/crm/team",
+        label: "Team",
+        icon: UsersRound,
+        match: (p) => p.startsWith("/admin/crm/team"),
       },
     ],
   },

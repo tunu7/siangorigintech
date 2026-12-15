@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireAdmin } from "@/lib/auth";
+import { contactByEmail } from "@/lib/crm";
 import { getEnquiry } from "@/lib/enquiries";
+import { addEnquiryToCrm } from "../../crm/actions";
 import { ConfirmButton, SubmitButton } from "@/app/admin/components/controls";
 import { updateEnquiry } from "../actions";
 import MarkRead from "./MarkRead";
@@ -29,6 +31,8 @@ export default async function EnquiryPage({
   const enquiry = await getEnquiry(id);
 
   if (!enquiry) notFound();
+
+  const crmContact = await contactByEmail(enquiry.email);
 
   const replySubject = encodeURIComponent(
     enquiry.services.length
@@ -111,6 +115,22 @@ export default async function EnquiryPage({
             >
               Reply by email
             </a>
+
+            {crmContact ? (
+              <Link
+                href={`/admin/crm/contacts/${crmContact.id}`}
+                className={`${secondaryButton} block text-center`}
+              >
+                View in CRM
+              </Link>
+            ) : (
+              <form action={addEnquiryToCrm}>
+                <input type="hidden" name="enquiry_id" value={enquiry.id} />
+                <SubmitButton className={secondaryButton}>
+                  Add to CRM
+                </SubmitButton>
+              </form>
+            )}
 
             <form action={updateEnquiry}>
               <input type="hidden" name="ids" value={enquiry.id} />
