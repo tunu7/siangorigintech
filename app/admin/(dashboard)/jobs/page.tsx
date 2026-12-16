@@ -2,6 +2,7 @@ import Link from "next/link";
 import { requireAdmin } from "@/lib/auth";
 import { listJobsWithCounts } from "@/lib/jobs";
 import { SubmitButton } from "@/app/admin/components/controls";
+import { button, PageHeader } from "@/app/admin/components/ui";
 import { setJobOpen } from "./actions";
 
 const dateFormat = new Intl.DateTimeFormat("en-IN", {
@@ -17,32 +18,20 @@ export default async function AdminJobsPage() {
   return (
     <>
 
-      <main className="px-6 py-10 lg:px-12">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-muted">
-              Recruitment
-            </p>
-            <h1 className="mt-2 font-display text-4xl">
-              Jobs
-            </h1>
-            <p className="mt-2 text-sm text-muted">
-              {open} open · {jobs.length - open} closed. Open roles are
-              listed on the public careers page.
-            </p>
-          </div>
+      <main className="px-5 py-8 lg:px-10">
+        <PageHeader
+          title="Jobs"
+          description={`${open} open · ${jobs.length - open} closed. Open roles are listed on the public careers page.`}
+          actions={
+            <Link href="/admin/jobs/new" className={button()}>
+              New job
+            </Link>
+          }
+        />
 
-          <Link
-            href="/admin/jobs/new"
-            className="rounded-md bg-ink px-4 py-2 text-sm font-medium text-paper hover:bg-brand"
-          >
-            New job
-          </Link>
-        </div>
-
-        <div className="relative mt-8 overflow-x-auto rounded-lg border border-line bg-white">
+        <div className="relative overflow-x-auto rounded-xl border border-line bg-white">
           <table className="w-full text-left text-sm md:min-w-180">
-            <thead className="border-b border-line text-[11px] font-medium uppercase tracking-[0.16em] text-muted">
+            <thead className="border-b border-line text-xs font-medium text-muted">
               <tr>
                 <th className="px-4 py-3 font-medium">Role</th>
                 <th className="px-4 py-3 font-medium">Status</th>

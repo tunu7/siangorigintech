@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, Plus } from "lucide-react";
 import { overviewData } from "@/lib/admin-queries";
+import { dueTaskCount } from "@/lib/crm";
 import { requireAdmin } from "@/lib/auth";
 import StatusBadge from "@/app/admin/components/StatusBadge";
 import {
@@ -32,26 +33,27 @@ function greeting() {
 
 export default async function OverviewPage() {
   await requireAdmin();
-  const { stats, applications, enquiries, jobs } = await overviewData();
+  const [{ stats, applications, enquiries, jobs }, dueTasks] =
+    await Promise.all([overviewData(), dueTaskCount()]);
 
   const tiles = [
     {
       label: "New applications",
       value: stats.new_applications,
-      hint: `${stats.applications_week} this week`,
+      hint: `${stats.applications_week} this week · ${stats.active_applications} in progress`,
       href: "/admin/applications?status=new",
-    },
-    {
-      label: "In progress",
-      value: stats.active_applications,
-      hint: "Reviewing or shortlisted",
-      href: "/admin/applications",
     },
     {
       label: "Unread enquiries",
       value: stats.unread_enquiries,
       hint: "From the contact form",
       href: "/admin/enquiries?view=unread",
+    },
+    {
+      label: "Tasks due",
+      value: dueTasks,
+      hint: "Today or overdue",
+      href: "/admin/crm/tasks",
     },
     {
       label: "Open roles",
@@ -62,11 +64,10 @@ export default async function OverviewPage() {
   ];
 
   return (
-    <main className="px-6 py-10 lg:px-12">
+    <main className="px-5 py-8 lg:px-10">
       <PageHeader
-        eyebrow="Overview"
         title={greeting()}
-        description="What needs your attention across recruitment, the inbox and the website."
+        description="Here’s what needs your attention."
         actions={
           <>
             <Link href="/admin/jobs/new" className={button("secondary")}>
@@ -81,23 +82,24 @@ export default async function OverviewPage() {
         }
       />
 
-      <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
+      {/* One strip; the 1px gap over a line-coloured background draws the dividers. */}
+      <div className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line xl:grid-cols-4">
         {tiles.map((tile) => (
           <Link
             key={tile.label}
             href={tile.href}
-            className={`${card} group p-5 transition-colors hover:border-ink`}
+            className="bg-white p-4 transition-colors hover:bg-paper sm:p-5"
           >
             <p className={label}>{tile.label}</p>
-            <p className="font-display mt-4 text-4xl tabular-nums sm:text-5xl">
+            <p className="font-display mt-2 text-3xl tabular-nums">
               {tile.value}
             </p>
-            <p className="mt-2 text-xs text-muted">{tile.hint}</p>
+            <p className="mt-1 text-xs text-muted">{tile.hint}</p>
           </Link>
         ))}
       </div>
 
-      <div className="mt-8 grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+      <div className="mt-5 grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <Panel title="Latest applications" href="/admin/applications">
           {applications.length ? (
             <ul className="divide-y divide-line">
@@ -128,7 +130,7 @@ export default async function OverviewPage() {
           )}
         </Panel>
 
-        <div className="min-w-0 space-y-6">
+        <div className="min-w-0 space-y-5">
           <Panel title="Inbox" href="/admin/enquiries">
             {enquiries.length ? (
               <ul className="divide-y divide-line">

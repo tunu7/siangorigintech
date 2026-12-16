@@ -29,17 +29,17 @@ export default async function EditContentPage({
   return (
     <>
 
-      <main className="max-w-4xl px-6 py-10 lg:px-12">
+      <main className="max-w-4xl px-5 py-8 lg:px-10">
         <Link
           href="/admin/content"
-          className="text-[11px] font-medium uppercase tracking-[0.16em] text-muted hover:text-ink"
+          className="text-xs font-medium text-muted hover:text-ink"
         >
           ← All pages
         </Link>
 
         <div className="mt-6 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h1 className="font-display text-4xl">
+            <h1 className="font-display text-2xl">
               {section.title}
             </h1>
             <p className="mt-2 text-sm text-muted">{section.description}</p>

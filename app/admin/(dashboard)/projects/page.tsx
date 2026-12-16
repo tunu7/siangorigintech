@@ -4,6 +4,7 @@ import Image from "next/image";
 import { mediaUrl } from "@/lib/media";
 import { listAllProjects } from "@/lib/projects";
 import { SubmitButton } from "@/app/admin/components/controls";
+import { button, PageHeader } from "@/app/admin/components/ui";
 import { moveProject, setProjectPublished } from "./actions";
 
 const arrowButton =
@@ -16,32 +17,20 @@ export default async function AdminProjectsPage() {
   return (
     <>
 
-      <main className="px-6 py-10 lg:px-12">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-muted">
-              Website
-            </p>
-            <h1 className="mt-2 font-display text-4xl">
-              Projects
-            </h1>
-            <p className="mt-2 text-sm text-muted">
-              Shown on the work page in this order. Featured projects also
-              appear on the home page.
-            </p>
-          </div>
+      <main className="px-5 py-8 lg:px-10">
+        <PageHeader
+          title="Projects"
+          description="Shown on the work page in this order. Featured projects also appear on the home page."
+          actions={
+            <Link href="/admin/projects/new" className={button()}>
+              New project
+            </Link>
+          }
+        />
 
-          <Link
-            href="/admin/projects/new"
-            className="rounded-md bg-ink px-4 py-2 text-sm font-medium text-paper hover:bg-brand"
-          >
-            New project
-          </Link>
-        </div>
-
-        <div className="relative mt-8 overflow-x-auto rounded-lg border border-line bg-white">
+        <div className="relative overflow-x-auto rounded-xl border border-line bg-white">
           <table className="w-full text-left text-sm md:min-w-180">
-            <thead className="border-b border-line text-[11px] font-medium uppercase tracking-[0.16em] text-muted">
+            <thead className="border-b border-line text-xs font-medium text-muted">
               <tr>
                 <th className="w-20 px-4 py-3 font-medium sm:w-24">Order</th>
                 <th className="px-4 py-3 font-medium">Project</th>

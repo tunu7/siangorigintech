@@ -11,14 +11,13 @@ export default async function NewContactPage() {
   const team = await listTeam();
 
   return (
-    <main className="max-w-3xl px-6 py-10 lg:px-12">
+    <main className="max-w-3xl px-5 py-8 lg:px-10">
       <PageHeader
-        eyebrow="CRM"
         title="New contact"
         back={
           <Link
             href="/admin/crm/contacts"
-            className="text-[11px] font-medium uppercase tracking-[0.16em] text-muted hover:text-ink"
+            className="text-xs font-medium text-muted hover:text-ink"
           >
             ← All contacts
           </Link>

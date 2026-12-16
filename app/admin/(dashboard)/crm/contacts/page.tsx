@@ -13,7 +13,7 @@ import {
   button,
   Empty,
   input,
-  PageHeader,
+  PageHeader, Tabs,
   table,
 } from "@/app/admin/components/ui";
 
@@ -65,9 +65,8 @@ export default async function ContactsPage({
   };
 
   return (
-    <main className="px-6 py-10 lg:px-12">
+    <main className="px-5 py-8 lg:px-10">
       <PageHeader
-        eyebrow="CRM"
         title="Contacts"
         description={`${totals.all} ${totals.all === 1 ? "person" : "people"} across leads, clients and partners.`}
         actions={
@@ -78,25 +77,15 @@ export default async function ContactsPage({
         }
       />
 
-      <nav aria-label="Relationship" className="mb-5 flex flex-wrap gap-2 text-sm">
-        {[undefined, ...CONTACT_KINDS].map((value) => (
-          <Link
-            key={value ?? "all"}
-            href={link({ kind: value, page: 1 })}
-            aria-current={kind === value ? "page" : undefined}
-            className={`rounded-full border px-3 py-1 capitalize transition-colors ${
-              kind === value
-                ? "border-ink bg-ink text-paper"
-                : "border-line-strong bg-white text-ink-soft hover:border-ink"
-            }`}
-          >
-            {value ?? "All"}{" "}
-            <span className="tabular-nums opacity-60">
-              {totals[value ?? "all"]}
-            </span>
-          </Link>
-        ))}
-      </nav>
+      <Tabs
+        label="Relationship"
+        items={[undefined, ...CONTACT_KINDS].map((value) => ({
+          href: link({ kind: value, page: 1 }),
+          label: value ?? "All",
+          count: totals[value ?? "all"],
+          active: kind === value,
+        }))}
+      />
 
       <form className="mb-6 flex flex-wrap gap-3">
         {kind && <input type="hidden" name="kind" value={kind} />}
@@ -111,7 +100,7 @@ export default async function ContactsPage({
           name="owner"
           defaultValue={owner ?? ""}
           aria-label="Filter by owner"
-          className={`${input} mt-0 w-auto min-w-40`}
+          className={`${input} mt-0 w-auto! min-w-40`}
         >
           <option value="">Any owner</option>
           <option value="none">Unassigned</option>

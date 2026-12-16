@@ -27,14 +27,14 @@ export default function UpdateForm({
   return (
     <form
       action={action}
-      className="space-y-4 rounded-lg border border-line bg-white p-4"
+      className="space-y-4 rounded-xl border border-line bg-white p-4"
     >
       <input type="hidden" name="id" value={id} />
 
       <div>
         <label
           htmlFor="status"
-          className="text-[11px] font-medium uppercase tracking-[0.16em] text-muted"
+          className="text-xs font-medium text-muted"
         >
           Status
         </label>
@@ -55,7 +55,7 @@ export default function UpdateForm({
       <div>
         <label
           htmlFor="notes"
-          className="text-[11px] font-medium uppercase tracking-[0.16em] text-muted"
+          className="text-xs font-medium text-muted"
         >
           Internal notes
         </label>
@@ -76,7 +76,7 @@ export default function UpdateForm({
       <button
         type="submit"
         disabled={pending}
-        className="w-full rounded-md bg-ink px-4 py-2 text-sm font-medium text-paper hover:bg-brand disabled:opacity-50"
+        className="w-full rounded-lg bg-ink px-4 py-2 text-sm font-medium text-paper hover:bg-brand disabled:opacity-50"
       >
         {pending ? "Saving..." : state.saved ? "Saved ✓" : "Save changes"}
       </button>

@@ -51,9 +51,8 @@ export default async function CrmOverviewPage() {
   const maxService = Math.max(1, ...data.services.map((row) => row.value));
 
   return (
-    <main className="px-6 py-10 lg:px-12">
+    <main className="px-5 py-8 lg:px-10">
       <PageHeader
-        eyebrow="CRM"
         title="Business overview"
         description="Pipeline, follow-ups and team workload in one place."
         actions={
@@ -86,23 +85,23 @@ export default async function CrmOverviewPage() {
         </Link>
       )}
 
-      <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line xl:grid-cols-4">
         {tiles.map((tile) => (
           <Link
             key={tile.label}
             href={tile.href}
-            className={`${card} p-5 transition-colors hover:border-ink`}
+            className="bg-white p-4 transition-colors hover:bg-paper sm:p-5"
           >
             <p className={label}>{tile.label}</p>
-            <p className="font-display mt-4 text-4xl tabular-nums sm:text-5xl">
+            <p className="font-display mt-2 text-3xl tabular-nums">
               {tile.value}
             </p>
-            <p className="mt-2 text-xs text-muted">{tile.hint}</p>
+            <p className="mt-1 text-xs text-muted">{tile.hint}</p>
           </Link>
         ))}
       </div>
 
-      <div className="mt-8 grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+      <div className="mt-5 grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <div className="min-w-0 space-y-6">
           <Panel title="Pipeline by stage" href="/admin/crm/pipeline" linkLabel="Open board">
             <ul className="space-y-4 p-5">

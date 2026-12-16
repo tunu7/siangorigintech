@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { requireAdmin } from "@/lib/auth";
 import {
   contactOptions,
@@ -8,7 +7,7 @@ import {
   TASK_VIEWS,
 } from "@/lib/crm";
 import { isUuid } from "@/lib/crm-shared";
-import { button, Empty, input, PageHeader } from "@/app/admin/components/ui";
+import { button, Empty, input, PageHeader, Tabs } from "@/app/admin/components/ui";
 import { SubmitButton } from "@/app/admin/components/controls";
 import { createTask } from "../actions";
 import { Panel, TaskRow } from "../parts";
@@ -48,16 +47,15 @@ export default async function TasksPage({
   };
 
   return (
-    <main className="max-w-4xl px-6 py-10 lg:px-12">
+    <main className="max-w-4xl px-5 py-8 lg:px-10">
       <PageHeader
-        eyebrow="CRM"
         title="Tasks"
         description="Follow-ups and to-dos for the whole team."
       />
 
       <form
         action={createTask}
-        className="mb-8 flex flex-wrap gap-2 rounded-lg border border-line bg-white p-4"
+        className="mb-8 flex flex-wrap gap-2 rounded-xl border border-line bg-white p-4"
       >
         <input
           name="title"
@@ -71,13 +69,13 @@ export default async function TasksPage({
           name="due_date"
           type="date"
           aria-label="Due date"
-          className={`${input} mt-0 w-auto`}
+          className={`${input} mt-0 w-auto!`}
         />
         <select
           name="assignee_id"
           aria-label="Assignee"
           defaultValue={assignee && assignee !== "none" ? assignee : ""}
-          className={`${input} mt-0 w-auto`}
+          className={`${input} mt-0 w-auto!`}
         >
           <option value="">Unassigned</option>
           {team.map((member) => (
@@ -89,7 +87,7 @@ export default async function TasksPage({
         <select
           name="contact_id"
           aria-label="Contact"
-          className={`${input} mt-0 w-auto max-w-48`}
+          className={`${input} mt-0 w-auto! max-w-48`}
         >
           <option value="">No contact</option>
           {contacts.map((contact) => (
@@ -101,32 +99,24 @@ export default async function TasksPage({
         <SubmitButton className={button()}>Add task</SubmitButton>
       </form>
 
-      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-        <nav aria-label="View" className="flex gap-2 text-sm">
-          {TASK_VIEWS.map((value) => (
-            <Link
-              key={value}
-              href={link({ view: value })}
-              aria-current={view === value ? "page" : undefined}
-              className={`rounded-full border px-3 py-1 transition-colors ${
-                view === value
-                  ? "border-ink bg-ink text-paper"
-                  : "border-line-strong bg-white text-ink-soft hover:border-ink"
-              }`}
-            >
-              {VIEW_LABELS[value]}{" "}
-              <span className="tabular-nums opacity-60">{counts[value]}</span>
-            </Link>
-          ))}
-        </nav>
+      <Tabs
+        label="View"
+        items={TASK_VIEWS.map((value) => ({
+          href: link({ view: value }),
+          label: VIEW_LABELS[value],
+          count: counts[value],
+          active: view === value,
+        }))}
+      />
 
+      <div className="mb-4 flex justify-end">
         <form className="flex items-center gap-2">
           {view !== "open" && <input type="hidden" name="view" value={view} />}
           <select
             name="assignee"
             defaultValue={assignee ?? ""}
             aria-label="Filter by assignee"
-            className={`${input} mt-0 w-auto`}
+            className={`${input} mt-0 w-auto!`}
           >
             <option value="">Everyone</option>
             <option value="none">Unassigned</option>

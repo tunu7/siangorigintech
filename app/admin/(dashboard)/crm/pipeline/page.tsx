@@ -38,9 +38,8 @@ export default async function PipelinePage({
   });
 
   return (
-    <main className="px-6 py-10 lg:px-12">
+    <main className="px-5 py-8 lg:px-10">
       <PageHeader
-        eyebrow="CRM"
         title="Pipeline"
         description="Every deal by stage. Change a stage from the card; won and lost deals clear off the board after 30 days."
         actions={
@@ -56,7 +55,7 @@ export default async function PipelinePage({
           name="owner"
           defaultValue={owner ?? ""}
           aria-label="Filter by owner"
-          className={`${input} mt-0 w-auto min-w-44`}
+          className={`${input} mt-0 w-auto! min-w-44`}
         >
           <option value="">Everyone</option>
           <option value="none">Unassigned</option>
@@ -79,7 +78,7 @@ export default async function PipelinePage({
         )}
       </form>
 
-      <div className="-mx-6 overflow-x-auto px-6 pb-4 lg:-mx-12 lg:px-12">
+      <div className="-mx-5 overflow-x-auto px-5 pb-4 lg:-mx-10 lg:px-10">
         <div className="flex gap-4">
           {columns.map(({ stage, items, value }) => (
             <section

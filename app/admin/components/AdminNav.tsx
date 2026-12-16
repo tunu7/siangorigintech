@@ -44,6 +44,13 @@ const groups: { label?: string; items: Item[] }[] = [
         icon: LayoutDashboard,
         match: (p) => p === "/admin",
       },
+      {
+        href: "/admin/enquiries",
+        label: "Enquiries",
+        icon: Mail,
+        count: "enquiries",
+        match: (p) => p.startsWith("/admin/enquiries"),
+      },
     ],
   },
   {
@@ -103,18 +110,6 @@ const groups: { label?: string; items: Item[] }[] = [
     ],
   },
   {
-    label: "Inbox",
-    items: [
-      {
-        href: "/admin/enquiries",
-        label: "Enquiries",
-        icon: Mail,
-        count: "enquiries",
-        match: (p) => p.startsWith("/admin/enquiries"),
-      },
-    ],
-  },
-  {
     label: "Website",
     items: [
       {
@@ -149,11 +144,11 @@ export default function AdminNav({
   const [open, setOpen] = useState(false);
 
   const nav = (
-    <nav className="flex flex-1 flex-col gap-6 overflow-y-auto px-3 py-6">
+    <nav className="flex flex-1 flex-col gap-5 overflow-y-auto px-3 py-4">
       {groups.map((group, index) => (
         <div key={index}>
           {group.label && (
-            <p className="px-3 pb-2 text-[10px] font-medium uppercase tracking-[0.18em] text-muted">
+            <p className="px-3 pb-1.5 text-[11px] font-medium text-muted">
               {group.label}
             </p>
           )}
@@ -168,10 +163,10 @@ export default function AdminNav({
                     href={item.href}
                     onClick={() => setOpen(false)}
                     aria-current={active ? "page" : undefined}
-                    className={`flex items-center gap-3 rounded-md px-3 py-2 text-sm transition-colors ${
+                    className={`flex items-center gap-2.5 rounded-lg px-3 py-1.5 text-[13px] transition-colors ${
                       active
-                        ? "bg-white font-medium text-ink shadow-[0_0_0_1px_var(--color-line)]"
-                        : "text-ink-soft hover:bg-white/60 hover:text-ink"
+                        ? "bg-paper-deep font-medium text-ink"
+                        : "text-ink-soft hover:bg-paper-deep/60 hover:text-ink"
                     }`}
                   >
                     <item.icon
@@ -232,8 +227,8 @@ export default function AdminNav({
   return (
     <>
       {/* Desktop sidebar */}
-      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-line bg-paper-deep/60 lg:flex">
-        <div className="flex h-16 items-center px-6">{logo}</div>
+      <aside className="sticky top-0 hidden h-screen w-56 shrink-0 flex-col border-r border-line bg-white lg:flex">
+        <div className="flex h-14 items-center px-6">{logo}</div>
         {nav}
         {footer}
       </aside>

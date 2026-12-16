@@ -38,7 +38,7 @@ export default function JobForm({ job }: { job?: Job }) {
     >
       <input type="hidden" name="original" value={job?.slug ?? ""} />
 
-      <section className="space-y-4 rounded-lg border border-line bg-white p-6">
+      <section className="space-y-4 rounded-xl border border-line bg-white p-6">
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label="Title" htmlFor="title" required>
             <input
@@ -168,7 +168,7 @@ export default function JobForm({ job }: { job?: Job }) {
         </Field>
       </section>
 
-      <section className="space-y-4 rounded-lg border border-line bg-white p-6">
+      <section className="space-y-4 rounded-xl border border-line bg-white p-6">
         <p className="text-xs text-muted">One item per line.</p>
 
         <ListField
@@ -188,7 +188,7 @@ export default function JobForm({ job }: { job?: Job }) {
         />
       </section>
 
-      <section className="flex flex-wrap items-center justify-between gap-4 rounded-lg border border-line bg-white p-6">
+      <section className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-line bg-white p-6">
         <label className="flex items-center gap-3 text-sm">
           <input
             type="checkbox"
@@ -242,7 +242,7 @@ function Field({
     <div>
       <label
         htmlFor={htmlFor}
-        className="text-[11px] font-medium uppercase tracking-[0.16em] text-muted"
+        className="text-xs font-medium text-muted"
       >
         {label}
         {required && <span className="text-red-700"> *</span>}

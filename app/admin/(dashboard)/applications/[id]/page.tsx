@@ -35,17 +35,17 @@ export default async function ApplicationPage({
   return (
     <>
 
-      <main className="max-w-5xl px-6 py-10 lg:px-12">
+      <main className="max-w-5xl px-5 py-8 lg:px-10">
         <Link
           href="/admin/applications"
-          className="text-[11px] font-medium uppercase tracking-[0.16em] text-muted hover:text-ink"
+          className="text-xs font-medium text-muted hover:text-ink"
         >
           ← All applications
         </Link>
 
         <div className="mt-6 flex flex-wrap items-start justify-between gap-4">
           <div>
-            <h1 className="font-display text-4xl">
+            <h1 className="font-display text-2xl">
               {application.name}
             </h1>
             <p className="mt-2 text-muted">
@@ -74,7 +74,7 @@ export default async function ApplicationPage({
 
         <div className="mt-10 grid gap-6 lg:grid-cols-[1fr_320px]">
           <section className="space-y-6">
-            <div className="rounded-lg border border-line bg-white p-6">
+            <div className="rounded-xl border border-line bg-white p-6">
               <dl className="grid gap-4 text-sm sm:grid-cols-2">
                 <Field label="Email">
                   <a
@@ -101,8 +101,8 @@ export default async function ApplicationPage({
               </dl>
             </div>
 
-            <div className="rounded-lg border border-line bg-white p-6">
-              <h2 className="text-[11px] font-medium uppercase tracking-[0.16em] text-muted">
+            <div className="rounded-xl border border-line bg-white p-6">
+              <h2 className="text-xs font-medium text-muted">
                 About the applicant
               </h2>
               <p className="mt-3 whitespace-pre-wrap leading-7">
@@ -111,8 +111,8 @@ export default async function ApplicationPage({
             </div>
 
             {related.length > 0 && (
-              <div className="rounded-lg border border-line bg-white p-6">
-                <h2 className="text-[11px] font-medium uppercase tracking-[0.16em] text-muted">
+              <div className="rounded-xl border border-line bg-white p-6">
+                <h2 className="text-xs font-medium text-muted">
                   Other applications from this person
                 </h2>
                 <ul className="mt-3 divide-y divide-line text-sm">
@@ -143,7 +143,7 @@ export default async function ApplicationPage({
               href={`/admin/applications/${application.id}/resume`}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-4 rounded-lg border border-line bg-white p-4 transition-colors hover:border-ink"
+              className="flex items-center gap-4 rounded-xl border border-line bg-white p-4 transition-colors hover:border-ink"
             >
               <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-ink text-xs font-bold text-paper">
                 PDF
@@ -195,7 +195,7 @@ function Field({
 }) {
   return (
     <div className="min-w-0">
-      <dt className="text-[11px] font-medium uppercase tracking-[0.16em] text-muted">
+      <dt className="text-xs font-medium text-muted">
         {label}
       </dt>
       <dd className="mt-1 truncate">{children}</dd>

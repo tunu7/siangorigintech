@@ -8,15 +8,15 @@ export default async function NewProjectPage() {
   return (
     <>
 
-      <main className="max-w-4xl px-6 py-10 lg:px-12">
+      <main className="max-w-4xl px-5 py-8 lg:px-10">
         <Link
           href="/admin/projects"
-          className="text-[11px] font-medium uppercase tracking-[0.16em] text-muted hover:text-ink"
+          className="text-xs font-medium text-muted hover:text-ink"
         >
           ← All projects
         </Link>
 
-        <h1 className="mt-6 font-display text-4xl">
+        <h1 className="mt-6 font-display text-2xl">
           New project
         </h1>
 

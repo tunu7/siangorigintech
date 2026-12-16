@@ -30,9 +30,8 @@ export default async function DealPage({
   const { deal, contact } = data;
 
   return (
-    <main className="max-w-3xl px-6 py-10 lg:px-12">
+    <main className="max-w-3xl px-5 py-8 lg:px-10">
       <PageHeader
-        eyebrow="Deal"
         title={deal.title}
         description={
           <>
@@ -49,7 +48,7 @@ export default async function DealPage({
         back={
           <Link
             href="/admin/crm/pipeline"
-            className="text-[11px] font-medium uppercase tracking-[0.16em] text-muted hover:text-ink"
+            className="text-xs font-medium text-muted hover:text-ink"
           >
             ← Pipeline
           </Link>

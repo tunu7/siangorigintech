@@ -45,17 +45,17 @@ export default async function ContactPage({
   const { contact, deals, tasks, activities } = data;
 
   return (
-    <main className="max-w-6xl px-6 py-10 lg:px-12">
+    <main className="max-w-6xl px-5 py-8 lg:px-10">
       <Link
         href="/admin/crm/contacts"
-        className="text-[11px] font-medium uppercase tracking-[0.16em] text-muted hover:text-ink"
+        className="text-xs font-medium text-muted hover:text-ink"
       >
         ← All contacts
       </Link>
 
       <div className="mt-6 flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="font-display text-4xl">{contact.name}</h1>
+          <h1 className="font-display text-2xl">{contact.name}</h1>
           <p className="mt-2 text-muted">
             {[contact.company, contact.source && `via ${contact.source}`]
               .filter(Boolean)
@@ -110,7 +110,7 @@ export default async function ContactPage({
                 <select
                   name="kind"
                   aria-label="Type"
-                  className={`${input} mt-0 w-auto capitalize`}
+                  className={`${input} mt-0 w-auto! capitalize`}
                 >
                   {ACTIVITY_KINDS.map((kind) => (
                     <option key={kind} value={kind}>
@@ -122,7 +122,7 @@ export default async function ContactPage({
                   <select
                     name="deal_id"
                     aria-label="Related deal"
-                    className={`${input} mt-0 w-auto min-w-0 max-w-56`}
+                    className={`${input} mt-0 w-auto! min-w-0 max-w-56`}
                   >
                     <option value="">No specific deal</option>
                     {deals.map((deal) => (
@@ -232,13 +232,13 @@ export default async function ContactPage({
                 name="due_date"
                 type="date"
                 aria-label="Due date"
-                className={`${input} mt-0 w-auto`}
+                className={`${input} mt-0 w-auto!`}
               />
               <select
                 name="assignee_id"
                 aria-label="Assignee"
                 defaultValue={contact.owner_id ?? ""}
-                className={`${input} mt-0 w-auto`}
+                className={`${input} mt-0 w-auto!`}
               >
                 <option value="">Unassigned</option>
                 {team.map((member) => (

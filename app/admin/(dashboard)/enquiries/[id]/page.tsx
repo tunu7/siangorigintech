@@ -15,7 +15,7 @@ const dateFormat = new Intl.DateTimeFormat("en-IN", {
 });
 
 const labelClass =
-  "text-[11px] font-medium uppercase tracking-[0.16em] text-muted";
+  "text-xs font-medium text-muted";
 
 const secondaryButton =
   "w-full rounded-lg border border-line-strong px-4 py-2 text-sm hover:border-ink";
@@ -44,16 +44,16 @@ export default async function EnquiryPage({
     <>
       {!enquiry.read_at && <MarkRead id={enquiry.id} />}
 
-      <main className="max-w-5xl px-6 py-10 lg:px-12">
+      <main className="max-w-5xl px-5 py-8 lg:px-10">
         <Link
           href={enquiry.archived ? "/admin/enquiries?view=archived" : "/admin/enquiries"}
-          className="text-[11px] font-medium uppercase tracking-[0.16em] text-muted hover:text-ink"
+          className="text-xs font-medium text-muted hover:text-ink"
         >
           ← All enquiries
         </Link>
 
         <div className="mt-6">
-          <h1 className="font-display text-4xl">
+          <h1 className="font-display text-2xl">
             {enquiry.name}
           </h1>
           <p className="mt-2 text-muted">
@@ -68,7 +68,7 @@ export default async function EnquiryPage({
         <div className="mt-10 grid gap-6 lg:grid-cols-[1fr_280px]">
           <div className="space-y-6">
             {(enquiry.services.length > 0 || enquiry.source) && (
-              <section className="grid gap-6 rounded-lg border border-line bg-white p-6 sm:grid-cols-2">
+              <section className="grid gap-6 rounded-xl border border-line bg-white p-6 sm:grid-cols-2">
                 {enquiry.services.length > 0 && (
                   <div>
                     <h2 className={labelClass}>Interested in</h2>
@@ -100,7 +100,7 @@ export default async function EnquiryPage({
               </section>
             )}
 
-            <section className="rounded-lg border border-line bg-white p-6">
+            <section className="rounded-xl border border-line bg-white p-6">
               <h2 className={labelClass}>Message</h2>
               <p className="mt-3 whitespace-pre-wrap leading-7">
                 {enquiry.message}
@@ -108,10 +108,10 @@ export default async function EnquiryPage({
             </section>
           </div>
 
-          <aside className="space-y-3 rounded-lg border border-line bg-white p-4 lg:self-start">
+          <aside className="space-y-3 rounded-xl border border-line bg-white p-4 lg:self-start">
             <a
               href={`mailto:${enquiry.email}?subject=${replySubject}`}
-              className="block w-full rounded-md bg-ink px-4 py-2 text-center text-sm font-medium text-paper hover:bg-brand"
+              className="block w-full rounded-lg bg-ink px-4 py-2 text-center text-sm font-medium text-paper hover:bg-brand"
             >
               Reply by email
             </a>

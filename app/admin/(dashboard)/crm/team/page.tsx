@@ -23,9 +23,8 @@ export default async function TeamPage() {
   const team = await teamWithWorkload();
 
   return (
-    <main className="max-w-5xl px-6 py-10 lg:px-12">
+    <main className="max-w-5xl px-5 py-8 lg:px-10">
       <PageHeader
-        eyebrow="CRM"
         title="Team"
         description="The people contacts, deals and tasks can be assigned to. This is a roster for the CRM, not a login list."
       />

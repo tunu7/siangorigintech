@@ -7,6 +7,7 @@ import {
   isEnquiryView,
 } from "@/lib/enquiries";
 import { BulkForm, SelectAll } from "@/app/admin/components/controls";
+import { PageHeader, Tabs } from "@/app/admin/components/ui";
 import { updateEnquiries } from "./actions";
 
 const dateFormat = new Intl.DateTimeFormat("en-IN", {
@@ -56,36 +57,21 @@ export default async function EnquiriesPage({
   return (
     <>
 
-      <main className="px-6 py-10 lg:px-12">
-        <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-muted">
-          Inbox
-        </p>
-        <h1 className="mt-2 font-display text-4xl">
-          Enquiries
-        </h1>
+      <main className="px-5 py-8 lg:px-10">
+        <PageHeader title="Enquiries" />
 
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
-          <nav className="flex gap-1 rounded-lg border border-line bg-white p-1 text-sm">
-            {ENQUIRY_VIEWS.map((option) => (
-              <Link
-                key={option}
-                href={href({ view: option, page: 1 })}
-                aria-current={view === option ? "page" : undefined}
-                className={`rounded-md px-3 py-1.5 capitalize ${
-                  view === option
-                    ? "bg-paper-deep font-medium"
-                    : "text-muted hover:text-ink"
-                }`}
-              >
-                {option}{" "}
-                <span className="tabular-nums text-muted">
-                  {counts[option]}
-                </span>
-              </Link>
-            ))}
-          </nav>
+        <Tabs
+          label="View"
+          items={ENQUIRY_VIEWS.map((option) => ({
+            href: href({ view: option, page: 1 }),
+            label: option,
+            count: counts[option],
+            active: view === option,
+          }))}
+        />
 
-          <form className="flex min-w-0 flex-1 basis-60 justify-end gap-2">
+        <div>
+          <form className="flex min-w-0 gap-2">
             {view !== "inbox" && (
               <input type="hidden" name="view" value={view} />
             )}
@@ -97,7 +83,7 @@ export default async function EnquiriesPage({
             />
             <button
               type="submit"
-              className="rounded-md bg-ink px-4 py-2 text-sm font-medium text-paper hover:bg-brand"
+              className="rounded-lg bg-ink px-4 py-2 text-sm font-medium text-paper hover:bg-brand"
             >
               Search
             </button>
@@ -121,9 +107,9 @@ export default async function EnquiriesPage({
           </div>
         )}
 
-        <div className="relative mt-3 overflow-x-auto rounded-lg border border-line bg-white">
+        <div className="relative mt-3 overflow-x-auto rounded-xl border border-line bg-white">
           <table className="w-full text-left text-sm md:min-w-180">
-            <thead className="border-b border-line text-[11px] font-medium uppercase tracking-[0.16em] text-muted">
+            <thead className="border-b border-line text-xs font-medium text-muted">
               <tr>
                 <th className="w-10 py-3 pl-4">
                   <SelectAll form="bulk" />

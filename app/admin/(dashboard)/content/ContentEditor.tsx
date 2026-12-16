@@ -14,7 +14,7 @@ type Values = Record<string, ContentValue>;
 const inputClass =
   "mt-2 w-full rounded-lg border border-line-strong bg-white px-3 py-2 text-sm outline-none focus:border-ink";
 
-const labelClass = "text-[11px] font-medium uppercase tracking-[0.16em] text-muted";
+const labelClass = "text-xs font-medium text-muted";
 
 const smallButton =
   "rounded-md border border-line-strong bg-white px-2.5 py-1 text-xs hover:border-ink disabled:opacity-40 disabled:hover:border-line-strong disabled:hover:text-inherit";
@@ -89,7 +89,7 @@ export default function ContentEditor({
       {groupByHeading(fields).map((block, index) => (
         <section
           key={index}
-          className="space-y-4 rounded-lg border border-line bg-white p-6"
+          className="space-y-4 rounded-xl border border-line bg-white p-6"
         >
           {block.heading && (
             <h2 className="text-sm font-semibold">{block.heading}</h2>
@@ -107,7 +107,7 @@ export default function ContentEditor({
         </section>
       ))}
 
-      <div className="sticky bottom-4 z-10 flex flex-wrap items-center justify-between gap-4 rounded-lg border border-line bg-white/95 p-4 shadow-lg shadow-ink/5 backdrop-blur">
+      <div className="sticky bottom-4 z-10 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-line bg-white/95 p-4 shadow-lg shadow-ink/5 backdrop-blur">
         <div className="text-sm">
           {state.error ? (
             <span role="alert" className="text-red-600">

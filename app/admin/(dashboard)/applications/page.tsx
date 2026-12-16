@@ -8,6 +8,7 @@ import {
 import { APPLICATION_STATUSES } from "@/lib/applications";
 import { requireAdmin } from "@/lib/auth";
 import { bulkUpdateApplications } from "@/app/admin/actions";
+import { button, PageHeader, Tabs } from "@/app/admin/components/ui";
 import StatusBadge from "@/app/admin/components/StatusBadge";
 import { BulkForm, SelectAll } from "@/app/admin/components/controls";
 
@@ -55,46 +56,34 @@ export default async function AdminDashboard({
   return (
     <>
 
-      <main className="px-6 py-10 lg:px-12">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-muted">
-              Recruitment
-            </p>
-            <h1 className="mt-2 font-display text-4xl">
-              Applications
-            </h1>
-          </div>
+      <main className="px-5 py-8 lg:px-10">
+        <PageHeader
+          title="Applications"
+          actions={
+            <a
+              href={`/admin/export${exportParams ? `?${exportParams}` : ""}`}
+              className={button("secondary")}
+            >
+              Export CSV
+            </a>
+          }
+        />
 
-          <a
-            href={`/admin/export${exportParams ? `?${exportParams}` : ""}`}
-            className="rounded-md border border-line-strong bg-white px-4 py-2 text-sm transition-colors hover:border-ink"
-          >
-            Export CSV
-          </a>
-        </div>
-
-        {/* Stats */}
-        <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-          <StatCard
-            label="Total"
-            value={counts.total}
-            href={query({ status: undefined, page: 1 })}
-            active={!filters.status}
-          />
-          {APPLICATION_STATUSES.map((status) => (
-            <StatCard
-              key={status}
-              label={status}
-              value={counts.byStatus[status]}
-              href={query({ status, page: 1 })}
-              active={filters.status === status}
-            />
-          ))}
-        </div>
+        <Tabs
+          label="Status"
+          items={[undefined, ...APPLICATION_STATUSES].map((status) => ({
+            href: `/admin/applications${query({ status, page: 1 })}`,
+            label: status ?? "All",
+            count: status ? counts.byStatus[status] : counts.total,
+            active: filters.status === status,
+          }))}
+        />
 
         {/* Filters */}
-        <form className="mt-8 flex flex-wrap gap-3">
+        <form className="flex flex-wrap gap-2">
+          {filters.status && (
+            <input type="hidden" name="status" value={filters.status} />
+          )}
           <input
             name="q"
             defaultValue={filters.q}
@@ -116,19 +105,6 @@ export default async function AdminDashboard({
           </select>
 
           <select
-            name="status"
-            defaultValue={filters.status ?? ""}
-            className="min-w-0 flex-1 basis-36 rounded-lg border border-line-strong bg-white px-3 py-2 text-sm sm:flex-none capitalize outline-none focus:border-ink"
-          >
-            <option value="">All statuses</option>
-            {APPLICATION_STATUSES.map((status) => (
-              <option key={status} value={status}>
-                {status}
-              </option>
-            ))}
-          </select>
-
-          <select
             name="sort"
             defaultValue={filters.sort ?? "newest"}
             aria-label="Sort by"
@@ -143,7 +119,7 @@ export default async function AdminDashboard({
 
           <button
             type="submit"
-            className="rounded-md bg-ink px-4 py-2 text-sm font-medium text-paper hover:bg-brand"
+            className="rounded-lg bg-ink px-4 py-2 text-sm font-medium text-paper hover:bg-brand"
           >
             Filter
           </button>
@@ -176,9 +152,9 @@ export default async function AdminDashboard({
         )}
 
         {/* Table */}
-        <div className="relative mt-3 overflow-x-auto rounded-lg border border-line bg-white">
+        <div className="relative mt-3 overflow-x-auto rounded-xl border border-line bg-white">
           <table className="w-full text-left text-sm md:min-w-180">
-            <thead className="border-b border-line text-[11px] font-medium uppercase tracking-[0.16em] text-muted">
+            <thead className="border-b border-line text-xs font-medium text-muted">
               <tr>
                 <th className="w-10 py-3 pl-4">
                   <SelectAll form="bulk" />
@@ -281,31 +257,3 @@ const SORT_LABELS: Record<keyof typeof SORTS, string> = {
   name: "Name (A–Z)",
   updated: "Recently updated",
 };
-
-function StatCard({
-  label,
-  value,
-  href,
-  active,
-}: {
-  label: string;
-  value: number;
-  href: string;
-  active: boolean;
-}) {
-  return (
-    <Link
-      href={href || "/admin/applications"}
-      className={`rounded-xl border bg-white p-4 transition-colors hover:border-ink ${
-        active ? "border-ink" : "border-line"
-      }`}
-    >
-      <div className="text-[11px] font-medium uppercase tracking-[0.16em] text-muted capitalize">
-        {label}
-      </div>
-      <div className="mt-1 text-2xl font-medium tabular-nums">
-        {value}
-      </div>
-    </Link>
-  );
-}

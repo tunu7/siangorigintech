@@ -4,21 +4,21 @@ export default function Loading() {
     <main
       aria-busy="true"
       aria-label="Loading"
-      className="animate-pulse px-6 py-10 lg:px-12"
+      className="animate-pulse px-5 py-8 lg:px-10"
     >
       <div className="h-3 w-20 rounded bg-paper-deep" />
       <div className="mt-3 h-8 w-56 rounded bg-paper-deep" />
 
-      <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-        {Array.from({ length: 6 }, (_, index) => (
+      <div className="mt-8 grid grid-cols-2 gap-3 xl:grid-cols-4">
+        {Array.from({ length: 4 }, (_, index) => (
           <div
             key={index}
-            className="h-20 rounded-lg border border-line bg-white"
+            className="h-24 rounded-xl border border-line bg-white"
           />
         ))}
       </div>
 
-      <div className="mt-8 overflow-hidden rounded-lg border border-line bg-white">
+      <div className="mt-8 overflow-hidden rounded-xl border border-line bg-white">
         {Array.from({ length: 8 }, (_, index) => (
           <div
             key={index}

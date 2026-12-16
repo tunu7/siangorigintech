@@ -77,7 +77,7 @@ export default function ImageField({
 
   return (
     <div>
-      <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-muted">
+      <p className="text-xs font-medium text-muted">
         Cover image
       </p>
 

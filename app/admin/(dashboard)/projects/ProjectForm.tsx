@@ -9,7 +9,7 @@ import ImageField from "./ImageField";
 const inputClass =
   "mt-2 w-full rounded-lg border border-line-strong bg-white px-3 py-2 text-sm outline-none focus:border-ink";
 
-const labelClass = "text-[11px] font-medium uppercase tracking-[0.16em] text-muted";
+const labelClass = "text-xs font-medium text-muted";
 
 export default function ProjectForm({ project }: { project?: Project }) {
   const [state, action, pending] = useActionState<FormState, FormData>(
@@ -30,14 +30,14 @@ export default function ProjectForm({ project }: { project?: Project }) {
     >
       <input type="hidden" name="id" value={project?.id ?? ""} />
 
-      <section className="rounded-lg border border-line bg-white p-6">
+      <section className="rounded-xl border border-line bg-white p-6">
         <ImageField
           initial={project?.image ?? null}
           onUploadingChange={setUploading}
         />
       </section>
 
-      <section className="grid gap-4 rounded-lg border border-line bg-white p-6 sm:grid-cols-2">
+      <section className="grid gap-4 rounded-xl border border-line bg-white p-6 sm:grid-cols-2">
         <div>
           <label htmlFor="title" className={labelClass}>
             Title <span className="text-red-700">*</span>
@@ -119,7 +119,7 @@ export default function ProjectForm({ project }: { project?: Project }) {
         </div>
       </section>
 
-      <section className="flex flex-wrap items-center justify-between gap-4 rounded-lg border border-line bg-white p-6">
+      <section className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-line bg-white p-6">
         <div className="flex flex-wrap gap-6">
           <label className="flex items-center gap-3 text-sm">
             <input
