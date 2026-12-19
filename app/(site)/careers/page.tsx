@@ -38,7 +38,6 @@ export default async function CareersPage() {
         eyebrow={careers.eyebrow}
         title={careers.title}
         description={careers.intro}
-        scene="globe"
       />
 
       <Container className="pb-24 sm:pb-32">

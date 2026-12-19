@@ -5,7 +5,6 @@ import { Check } from "lucide-react";
 import ContactCTA from "@/app/components/ContactCTA";
 import ServiceCard from "@/app/components/ServiceCard";
 import ServiceIcon from "@/app/components/ServiceIcon";
-import Scene3D from "@/app/components/three/Scene3D";
 import { Reveal } from "@/app/components/motion";
 import { ButtonLink, Container, Eyebrow } from "@/app/components/ui";
 import { getContent } from "@/lib/content";
@@ -101,82 +100,76 @@ export default async function ServicePage({ params }: ServicePageProps) {
         }}
       />
 
-      {/* Header panel. */}
-      <section className="px-3 pt-3 sm:px-4">
-        <div className="dark-panel relative isolate overflow-hidden rounded-[1.75rem] sm:rounded-[2.5rem]">
-          <Scene3D variant="field" className="absolute inset-0 -z-10" />
-
-          <div className="mx-auto grid max-w-[1280px] gap-12 px-6 py-14 sm:px-10 sm:py-20 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-16 lg:py-24">
-            <div>
-              <nav
-                aria-label="Breadcrumb"
-                className="flex flex-wrap items-center gap-2 text-[11px] font-medium uppercase tracking-[0.18em] text-paper/50 animate-fade-in"
-              >
-                <Link href="/services" className="hover:text-paper">
-                  Services
-                </Link>
-                {pillar && (
-                  <>
-                    <span aria-hidden>/</span>
-                    <Link href={`/services#${pillar.key}`} className="hover:text-paper">
-                      {pillar.title}
-                    </Link>
-                  </>
-                )}
-              </nav>
-
-              <ServiceIcon
-                name={service.icon}
-                size={30}
-                className="mt-12 animate-fade-up text-lime"
-              />
-
-              <h1 className="font-display mt-8 animate-fade-up text-5xl text-balance [animation-delay:80ms] sm:text-7xl">
-                {service.title}
-              </h1>
-              {service.summary && (
-                <p className="font-display mt-4 animate-fade-up text-3xl italic text-lime/90 [animation-delay:120ms]">
-                  {service.summary}
-                </p>
+      {/* Header: where this service sits in the map, then what it is. */}
+      <section className="border-b border-line">
+        <Container className="grid gap-12 pb-16 pt-14 sm:pb-24 sm:pt-20 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-16">
+          <div>
+            <nav
+              aria-label="Breadcrumb"
+              className="flex flex-wrap items-center gap-2 text-[11px] font-medium uppercase tracking-[0.18em] text-muted animate-fade-in"
+            >
+              <Link href="/services" className="hover:text-ink">
+                Services
+              </Link>
+              {pillar && (
+                <>
+                  <span aria-hidden>/</span>
+                  <Link href={`/services#${pillar.key}`} className="hover:text-ink">
+                    {pillar.title}
+                  </Link>
+                </>
               )}
-              {service.description && (
-                <p className="mt-8 max-w-xl animate-fade-up text-lg leading-8 text-paper/70 [animation-delay:160ms]">
-                  {service.description}
-                </p>
-              )}
+              <span aria-hidden>/</span>
+              <span className="text-ink">{service.title}</span>
+            </nav>
 
-              <div className="mt-10 flex animate-fade-up flex-wrap gap-3 [animation-delay:220ms]">
-                <ButtonLink href={startHref} variant="lime" arrow>
-                  Start your {service.title} project
-                </ButtonLink>
-                <ButtonLink href="/services" variant="outline">
-                  All services
-                </ButtonLink>
-              </div>
-            </div>
+            <span className="mt-10 flex h-12 w-12 animate-fade-up items-center justify-center rounded-2xl bg-brand text-white">
+              <ServiceIcon name={service.icon} size={22} />
+            </span>
 
-            {outcomes.length > 0 && (
-              <div className="animate-fade-up self-end border-l border-paper/15 pl-8 [animation-delay:260ms]">
-                <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-paper/50">
-                  What you get
-                </p>
-                <ul className="mt-6 space-y-4">
-                  {outcomes.map((outcome) => (
-                    <li key={outcome} className="flex items-start gap-3 leading-7">
-                      <Check
-                        size={16}
-                        strokeWidth={2}
-                        aria-hidden
-                        className="mt-1.5 shrink-0 text-lime"
-                      />
-                      {outcome}
-                    </li>
-                  ))}
-                </ul>
-              </div>
+            <h1 className="font-display mt-8 animate-fade-up text-5xl text-balance [animation-delay:80ms] sm:text-7xl">
+              {service.title}
+            </h1>
+            {service.summary && (
+              <p className="mt-4 animate-fade-up text-2xl font-medium tracking-tight text-muted [animation-delay:120ms]">
+                {service.summary}
+              </p>
             )}
+            {service.description && (
+              <p className="mt-8 max-w-xl animate-fade-up text-lg leading-8 text-ink-soft [animation-delay:160ms]">
+                {service.description}
+              </p>
+            )}
+
+            <div className="mt-10 flex animate-fade-up flex-wrap gap-3 [animation-delay:220ms]">
+              <ButtonLink href={startHref} arrow>
+                Start your {service.title} project
+              </ButtonLink>
+              <ButtonLink href="/services" variant="secondary">
+                All services
+              </ButtonLink>
+            </div>
           </div>
-        </div>
+
+          {outcomes.length > 0 && (
+            <div className="animate-fade-up self-end rounded-3xl border border-line bg-white p-8 [animation-delay:260ms]">
+              <Eyebrow>What you get</Eyebrow>
+              <ul className="mt-6 space-y-4">
+                {outcomes.map((outcome) => (
+                  <li key={outcome} className="flex items-start gap-3 leading-7">
+                    <Check
+                      size={16}
+                      strokeWidth={2}
+                      aria-hidden
+                      className="mt-1.5 shrink-0 text-brand"
+                    />
+                    {outcome}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </Container>
       </section>
 
       <Container>
@@ -206,7 +199,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
                   <span className="text-xs tabular-nums text-muted">
                     {String(index + 1).padStart(2, "0")}
                   </span>
-                  <span className="font-display text-2xl">{item}</span>
+                  <span className="text-xl font-medium tracking-tight">{item}</span>
                 </Reveal>
               ))}
             </ul>

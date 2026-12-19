@@ -1,18 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Instrument_Serif } from "next/font/google";
+import { Geist } from "next/font/google";
 import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
 const geist = Geist({
   subsets: ["latin"],
   variable: "--font-geist",
-});
-
-const instrument = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-instrument",
 });
 
 // Public pages override this with the editable settings in
@@ -27,7 +20,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f7f6f2",
+  themeColor: "#fafaf9",
 };
 
 export default function RootLayout({
@@ -36,7 +29,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en-IN" className={`${geist.variable} ${instrument.variable}`}>
+    <html lang="en-IN" className={geist.variable}>
       <body className="font-sans">
         <noscript>
           <style>{`[data-reveal]{opacity:1;transform:none}`}</style>

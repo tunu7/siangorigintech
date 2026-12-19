@@ -40,7 +40,6 @@ export default async function AboutPage() {
         eyebrow={about.eyebrow}
         title={about.title}
         description={about.intro}
-        scene="hero"
       />
 
       <Container>
@@ -77,7 +76,7 @@ export default async function AboutPage() {
                         href={`/services/${serviceSlug(service.title)}`}
                         className="group flex items-start gap-4 py-6"
                       >
-                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-paper-deep text-brand transition-colors group-hover:bg-forest group-hover:text-lime">
+                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-paper-deep text-brand transition-colors group-hover:bg-ink group-hover:text-paper">
                           <ServiceIcon name={service.icon} size={18} />
                         </span>
                         <span className="min-w-0 flex-1">

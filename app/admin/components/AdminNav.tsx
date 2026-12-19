@@ -2,138 +2,19 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import Logo from "@/app/components/Logo";
 import {
-    Briefcase,
-  CheckSquare,
   ExternalLink,
-  FileText,
-  FolderKanban,
-  Kanban,
-  LayoutDashboard,
-  LineChart,
+  LayoutGrid,
   LogOut,
-  Mail,
   Menu,
-  Settings2,
-  UserRound,
-  Users,
-  UsersRound,
   X,
-  type LucideIcon,
 } from "lucide-react";
 import { signOut } from "../actions";
+import { AREAS, areaHref, type BadgeKey } from "./areas";
 
-type Counts = { applications: number; enquiries: number; tasks: number };
-
-type Item = {
-  href: string;
-  label: string;
-  icon: LucideIcon;
-  count?: keyof Counts;
-  match: (pathname: string) => boolean;
-};
-
-const groups: { label?: string; items: Item[] }[] = [
-  {
-    items: [
-      {
-        href: "/admin",
-        label: "Overview",
-        icon: LayoutDashboard,
-        match: (p) => p === "/admin",
-      },
-      {
-        href: "/admin/enquiries",
-        label: "Enquiries",
-        icon: Mail,
-        count: "enquiries",
-        match: (p) => p.startsWith("/admin/enquiries"),
-      },
-    ],
-  },
-  {
-    label: "CRM",
-    items: [
-      {
-        href: "/admin/crm",
-        label: "Business overview",
-        icon: LineChart,
-        match: (p) => p === "/admin/crm",
-      },
-      {
-        href: "/admin/crm/pipeline",
-        label: "Pipeline",
-        icon: Kanban,
-        match: (p) =>
-          p.startsWith("/admin/crm/pipeline") ||
-          p.startsWith("/admin/crm/deals"),
-      },
-      {
-        href: "/admin/crm/contacts",
-        label: "Contacts",
-        icon: UserRound,
-        match: (p) => p.startsWith("/admin/crm/contacts"),
-      },
-      {
-        href: "/admin/crm/tasks",
-        label: "Tasks",
-        icon: CheckSquare,
-        count: "tasks",
-        match: (p) => p.startsWith("/admin/crm/tasks"),
-      },
-      {
-        href: "/admin/crm/team",
-        label: "Team",
-        icon: UsersRound,
-        match: (p) => p.startsWith("/admin/crm/team"),
-      },
-    ],
-  },
-  {
-    label: "Recruitment",
-    items: [
-      {
-        href: "/admin/applications",
-        label: "Applications",
-        icon: Users,
-        count: "applications",
-        match: (p) => p.startsWith("/admin/applications"),
-      },
-      {
-        href: "/admin/jobs",
-        label: "Jobs",
-        icon: Briefcase,
-        match: (p) => p.startsWith("/admin/jobs"),
-      },
-    ],
-  },
-  {
-    label: "Website",
-    items: [
-      {
-        href: "/admin/content",
-        label: "Pages",
-        icon: FileText,
-        match: (p) =>
-          p.startsWith("/admin/content") && p !== "/admin/content/settings",
-      },
-      {
-        href: "/admin/projects",
-        label: "Projects",
-        icon: FolderKanban,
-        match: (p) => p.startsWith("/admin/projects"),
-      },
-      {
-        href: "/admin/content/settings",
-        label: "Navigation & settings",
-        icon: Settings2,
-        match: (p) => p === "/admin/content/settings",
-      },
-    ],
-  },
-];
+type Counts = Record<BadgeKey, number>;
 
 export default function AdminNav({
   counts,
@@ -141,56 +22,108 @@ export default function AdminNav({
   counts: Counts;
 }) {
   const pathname = usePathname();
+  const searchParams = useSearchParams();
   const [open, setOpen] = useState(false);
 
-  const nav = (
-    <nav className="flex flex-1 flex-col gap-5 overflow-y-auto px-3 py-4">
-      {groups.map((group, index) => (
-        <div key={index}>
-          {group.label && (
-            <p className="px-3 pb-1.5 text-[11px] font-medium text-muted">
-              {group.label}
-            </p>
-          )}
-          <ul className="space-y-0.5">
-            {group.items.map((item) => {
-              const active = item.match(pathname);
-              const count = item.count ? counts[item.count] : 0;
+  // The area you're in opens to show its parts; the others stay folded,
+  // so the sidebar is only ever five lines plus where you are.
+  const focus = pathname === "/admin" ? searchParams.get("area") : null;
+  const current = AREAS.find(
+    (area) =>
+      area.key === focus || area.parts.some((part) => part.match(pathname))
+  );
+  const onMap = pathname === "/admin" && !focus;
 
-              return (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    onClick={() => setOpen(false)}
-                    aria-current={active ? "page" : undefined}
-                    className={`flex items-center gap-2.5 rounded-lg px-3 py-1.5 text-[13px] transition-colors ${
-                      active
-                        ? "bg-paper-deep font-medium text-ink"
-                        : "text-ink-soft hover:bg-paper-deep/60 hover:text-ink"
-                    }`}
-                  >
-                    <item.icon
-                      size={16}
-                      strokeWidth={1.75}
-                      aria-hidden
-                      className={active ? "text-ink" : "text-muted"}
-                    />
-                    <span className="flex-1">{item.label}</span>
-                    {count > 0 && (
-                      <span
-                        className="rounded-full bg-ink px-1.5 text-[11px] font-medium tabular-nums text-paper"
-                        aria-label={`${count} new`}
-                      >
-                        {count}
-                      </span>
-                    )}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      ))}
+  const itemClass = (active: boolean) =>
+    `flex items-center gap-2.5 rounded-lg px-3 py-1.5 text-[13px] transition-colors ${
+      active
+        ? "bg-paper-deep font-medium text-ink"
+        : "text-ink-soft hover:bg-paper-deep/60 hover:text-ink"
+    }`;
+
+  const badge = (count: number) =>
+    count > 0 && (
+      <span
+        className="rounded-full bg-ink px-1.5 text-[11px] font-medium tabular-nums text-paper"
+        aria-label={`${count} new`}
+      >
+        {count}
+      </span>
+    );
+
+  const nav = (
+    <nav className="flex flex-1 flex-col gap-1 overflow-y-auto px-3 py-4">
+      <Link
+        href="/admin"
+        onClick={() => setOpen(false)}
+        aria-current={onMap ? "page" : undefined}
+        className={itemClass(onMap)}
+      >
+        <LayoutGrid
+          size={16}
+          strokeWidth={1.75}
+          aria-hidden
+          className={onMap ? "text-ink" : "text-muted"}
+        />
+        <span className="flex-1">Overview</span>
+      </Link>
+
+      <p className="px-3 pb-1 pt-4 text-[11px] font-medium text-muted">Areas</p>
+
+      <ul className="space-y-0.5">
+        {AREAS.map((area) => {
+          const expanded = current?.key === area.key;
+          const total = area.parts.reduce(
+            (sum, part) => sum + (part.badge ? counts[part.badge] : 0),
+            0
+          );
+          const areaActive = pathname === "/admin" && focus === area.key;
+
+          return (
+            <li key={area.key}>
+              <Link
+                href={areaHref(area.key)}
+                onClick={() => setOpen(false)}
+                aria-current={areaActive ? "page" : undefined}
+                aria-expanded={expanded}
+                className={itemClass(areaActive)}
+              >
+                <area.icon
+                  size={16}
+                  strokeWidth={1.75}
+                  aria-hidden
+                  className={expanded ? "text-ink" : "text-muted"}
+                />
+                <span className={`flex-1 ${expanded ? "text-ink" : ""}`}>
+                  {area.label}
+                </span>
+                {!expanded && badge(total)}
+              </Link>
+
+              {expanded && (
+                <ul className="relative mb-2 ml-5 mt-0.5 space-y-0.5 border-l border-line pl-2 animate-fade-in">
+                  {area.parts.map((part) => {
+                    const active = part.match(pathname);
+                    return (
+                      <li key={part.href}>
+                        <Link
+                          href={part.href}
+                          onClick={() => setOpen(false)}
+                          aria-current={active ? "page" : undefined}
+                          className={itemClass(active)}
+                        >
+                          <span className="flex-1">{part.label}</span>
+                          {part.badge && badge(counts[part.badge])}
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
+              )}
+            </li>
+          );
+        })}
+      </ul>
     </nav>
   );
 

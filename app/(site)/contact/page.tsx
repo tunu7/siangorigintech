@@ -53,7 +53,6 @@ export default async function ContactPage() {
         eyebrow={contact.eyebrow}
         title={contact.title}
         description={contact.intro}
-        scene="globe"
       />
 
       <Container className="pb-24 sm:pb-32">

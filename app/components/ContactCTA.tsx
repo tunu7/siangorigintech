@@ -1,8 +1,7 @@
 import { getContent } from "@/lib/content";
 import { contactHref } from "@/lib/content-schema";
-import Scene3D from "./three/Scene3D";
 import { Reveal } from "./motion";
-import { ButtonLink } from "./ui";
+import { ButtonLink, Container } from "./ui";
 
 export default async function ContactCTA({
   title,
@@ -21,33 +20,32 @@ export default async function ContactCTA({
   const site = await getContent("settings");
 
   return (
-    <section className="px-3 pb-3 sm:px-4 sm:pb-4">
-      <div className="dark-panel relative isolate overflow-hidden rounded-[1.75rem] sm:rounded-[2.5rem]">
-        <Scene3D variant="field" className="absolute inset-0 -z-10" />
-
-        <Reveal className="mx-auto flex max-w-3xl flex-col items-center px-6 py-28 text-center sm:px-10 sm:py-40">
-          <h2 className="font-display text-5xl text-balance sm:text-7xl">
+    <section className="border-t border-line">
+      <Container>
+        <Reveal className="grid gap-10 py-24 sm:py-32 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] md:items-end md:gap-16">
+          <h2 className="font-display text-5xl text-balance sm:text-6xl">
             {title || site.ctaTitle}
           </h2>
-          {(text || site.ctaText) && (
-            <p className="mt-6 max-w-xl text-lg leading-8 text-paper/60">
-              {text || site.ctaText}
-            </p>
-          )}
-
-          <div className="mt-10 flex flex-col items-center gap-6">
-            <ButtonLink href={contactHref({ services, from })} variant="lime" arrow>
-              {site.ctaButton}
-            </ButtonLink>
-            <a
-              href={`mailto:${site.contactEmail}`}
-              className="text-sm text-paper/55 transition-colors hover:text-paper"
-            >
-              {site.contactEmail}
-            </a>
+          <div>
+            {(text || site.ctaText) && (
+              <p className="text-lg leading-8 text-ink-soft">
+                {text || site.ctaText}
+              </p>
+            )}
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+              <ButtonLink href={contactHref({ services, from })} arrow>
+                {site.ctaButton}
+              </ButtonLink>
+              <a
+                href={`mailto:${site.contactEmail}`}
+                className="text-sm text-muted transition-colors hover:text-ink"
+              >
+                {site.contactEmail}
+              </a>
+            </div>
           </div>
         </Reveal>
-      </div>
+      </Container>
     </section>
   );
 }

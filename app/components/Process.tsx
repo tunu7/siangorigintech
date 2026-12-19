@@ -2,33 +2,33 @@ import { getContent } from "@/lib/content";
 import { Reveal } from "./motion";
 import { Container, SectionHeading } from "./ui";
 
+// The steps as one connected line, each a numbered stop.
 export default async function Process() {
   const home = await getContent("home");
 
   if (!home.steps.length) return null;
 
   return (
-    <section className="py-28 sm:py-36">
+    <section className="border-t border-line py-24 sm:py-32">
       <Container>
         <Reveal>
           <SectionHeading eyebrow={home.processEyebrow} title={home.processTitle} />
         </Reveal>
 
-        <ol className="mt-16 grid gap-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10">
+        <ol className="relative mt-16 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+          <span
+            aria-hidden
+            className="absolute left-0 right-0 top-4 hidden h-px bg-line-strong lg:block"
+          />
           {home.steps.map((step, index) => (
-            <Reveal as="li" key={index} delay={index * 100}>
-              {/* A rising line per step: each one a little taller. */}
-              <div className="flex h-24 items-end">
-                <span
-                  className="w-px bg-linear-to-t from-brand to-lime"
-                  style={{ height: `${25 + index * 25}%` }}
-                />
-                <span className="font-display ml-4 text-5xl leading-none text-brand">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-              </div>
-              <h3 className="font-display mt-8 text-3xl">{step.title}</h3>
-              <p className="mt-3 leading-7 text-ink-soft">{step.description}</p>
+            <Reveal as="li" key={index} delay={index * 100} className="relative">
+              <span className="relative flex h-8 w-8 items-center justify-center rounded-full border border-line-strong bg-paper text-xs font-medium tabular-nums">
+                {index + 1}
+              </span>
+              <h3 className="mt-6 text-xl font-semibold tracking-tight">
+                {step.title}
+              </h3>
+              <p className="mt-2 leading-7 text-ink-soft">{step.description}</p>
             </Reveal>
           ))}
         </ol>

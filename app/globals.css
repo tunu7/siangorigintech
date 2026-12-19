@@ -2,26 +2,22 @@
 
 @theme {
   --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-instrument), ui-serif, Georgia, serif;
 
-  /* Warm paper and ink. Green is an accent, used sparingly. */
-  --color-paper: #f7f6f2;
-  --color-paper-deep: #efede6;
-  --color-ink: #161614;
-  --color-ink-soft: #3a3935;
-  --color-muted: #75736c;
-  --color-line: #e3e0d8;
-  --color-line-strong: #cfcbc1;
+  /* Neutral surfaces and ink, shared by the site and the admin. Green is
+     the only accent, used sparingly. */
+  --color-paper: #fafaf9;
+  --color-paper-deep: #f1f1ef;
+  --color-ink: #18181b;
+  --color-ink-soft: #3f3f46;
+  --color-muted: #71717a;
+  --color-line: #ebebe9;
+  --color-line-strong: #dededb;
 
   --color-brand: #0b4d2c;
   --color-brand-hover: #0f5f37;
   --color-brand-light: #2f7d46;
   --color-mint: #a8d5b4;
 
-  /* Deep forest for feature panels, with a lime highlight used only on it. */
-  --color-forest: #08180f;
-  --color-forest-soft: #0f2719;
-  --color-forest-line: #1f3a2a;
   --color-lime: #c8f27a;
 
   --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
@@ -29,7 +25,6 @@
   --animate-fade-in: fade-in 1s var(--ease-out-expo) both;
   --animate-fade-up: fade-up 0.9s var(--ease-out-expo) both;
   --animate-page-in: page-in 0.5s var(--ease-out-expo) both;
-  --animate-marquee: marquee 40s linear infinite;
 
   @keyframes fade-in {
     from {
@@ -50,12 +45,6 @@
       transform: translateY(6px);
     }
   }
-
-  @keyframes marquee {
-    to {
-      transform: translateX(-50%);
-    }
-  }
 }
 
 html {
@@ -74,37 +63,12 @@ body {
   color: var(--color-paper);
 }
 
-/* Display headings set in the serif, tightly tracked. */
+/* Display headings: the sans, semibold and tightly tracked. */
 .font-display {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  letter-spacing: -0.02em;
-  line-height: 1.02;
-}
-
-/* Dark stage for the 3D scenes. The gradient is the dawn glow the scenes
-   draw, so the panel still reads without WebGL. */
-.dark-panel {
-  background:
-    radial-gradient(
-      60% 55% at 78% 62%,
-      rgb(63 154 74 / 0.32),
-      transparent 70%
-    ),
-    radial-gradient(90% 70% at 50% 120%, rgb(11 77 44 / 0.6), transparent),
-    var(--color-forest);
-  color: var(--color-paper);
-}
-
-/* Fades a scrolling row out at both ends. */
-.mask-fade-x {
-  mask-image: linear-gradient(
-    to right,
-    transparent,
-    black 8%,
-    black 92%,
-    transparent
-  );
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
 }
 
 @keyframes loading-bar {
@@ -149,27 +113,4 @@ body {
     opacity: 1;
     transform: none;
   }
-
-  .animate-marquee {
-    animation: none !important;
-  }
-}
-
-/* Admin: neutral surfaces and sans headings. Scoped, so the public site keeps
-   the warm paper palette and the serif. */
-.admin {
-  --color-paper: #fafaf9;
-  --color-paper-deep: #f1f1ef;
-  --color-ink: #18181b;
-  --color-ink-soft: #3f3f46;
-  --color-muted: #71717a;
-  --color-line: #ebebe9;
-  --color-line-strong: #dededb;
-}
-
-.admin .font-display {
-  font-family: var(--font-sans);
-  font-weight: 600;
-  letter-spacing: -0.025em;
-  line-height: 1.15;
 }

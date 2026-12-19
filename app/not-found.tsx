@@ -17,7 +17,7 @@ export default async function NotFound() {
           title="This page has moved, or never existed."
         >
           <div className="mt-12 animate-fade-up [animation-delay:160ms]">
-            <ButtonLink href="/" variant="lime" arrow>
+            <ButtonLink href="/" arrow>
               Return home
             </ButtonLink>
           </div>
