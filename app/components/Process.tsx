@@ -1,5 +1,6 @@
 import { getContent } from "@/lib/content";
 import { Reveal } from "./motion";
+import { tone } from "./tones";
 import { Container, SectionHeading } from "./ui";
 
 // The steps as one connected line, each a numbered stop.
@@ -22,7 +23,13 @@ export default async function Process() {
           />
           {home.steps.map((step, index) => (
             <Reveal as="li" key={index} delay={index * 100} className="relative">
-              <span className="relative flex h-8 w-8 items-center justify-center rounded-full border border-line-strong bg-paper text-xs font-medium tabular-nums">
+              <span
+                className="relative flex h-8 w-8 items-center justify-center rounded-full text-xs font-semibold tabular-nums ring-4 ring-paper"
+                style={{
+                  background: index === home.steps.length - 1 ? "var(--color-ink)" : tone(index).bg,
+                  color: index === home.steps.length - 1 ? "white" : tone(index).fg,
+                }}
+              >
                 {index + 1}
               </span>
               <h3 className="mt-6 text-xl font-semibold tracking-tight">

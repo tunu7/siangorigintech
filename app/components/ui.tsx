@@ -176,10 +176,12 @@ export function Section({
 
 const buttonStyles = {
   primary:
-    "bg-ink text-paper hover:bg-brand disabled:opacity-60",
+    "bg-ink text-paper shadow-[0_6px_20px_-8px_rgb(24_24_27/0.6)] hover:bg-brand disabled:opacity-60",
   secondary:
     "border border-line-strong text-ink hover:border-ink",
   inverse: "bg-paper text-ink hover:bg-mint",
+  // On the green banner.
+  lime: "bg-lime text-ink hover:bg-white",
 };
 
 export function buttonClass(

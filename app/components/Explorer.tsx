@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Check, Layers } from "lucide-react";
 import ServiceIcon from "./ServiceIcon";
+import { tone } from "./tones";
 
 export type ExplorerService = {
   slug: string;
@@ -157,6 +158,7 @@ export default function Explorer({
                 const active = item.key === pillarKey;
                 const dimmed = pillarKey !== null && !active;
                 const z = index * gap + (active ? 24 : 0);
+                const t = tone(index);
 
                 return (
                   <div
@@ -165,16 +167,20 @@ export default function Explorer({
                     style={{
                       transformStyle: "preserve-3d",
                       transform: `translateZ(${z}px)`,
-                      opacity: dimmed ? 0.22 : 1,
+                      opacity: dimmed ? 0.25 : 1,
                     }}
                   >
+                    {/* Soft shadow cast on the layer below. */}
+                    <div
+                      aria-hidden
+                      className="absolute inset-3 rounded-2xl bg-ink/10 blur-md"
+                      style={{ transform: "translateZ(-14px)" }}
+                    />
                     {/* Edge, for thickness. */}
                     <div
                       aria-hidden
-                      className={`absolute inset-0 rounded-2xl transition-colors duration-500 ${
-                        active ? "bg-brand-hover" : "bg-line-strong"
-                      }`}
-                      style={{ transform: "translateZ(-7px)" }}
+                      className="absolute inset-0 rounded-2xl"
+                      style={{ transform: "translateZ(-8px)", background: t.edge }}
                     />
                     <button
                       type="button"
@@ -182,11 +188,12 @@ export default function Explorer({
                       aria-label={`${item.title}: ${item.services.length} services`}
                       aria-pressed={active}
                       tabIndex={-1}
-                      className={`group absolute inset-0 grid cursor-pointer grid-cols-2 gap-3 rounded-2xl border p-5 transition-colors duration-500 ${
+                      className={`group absolute inset-0 grid cursor-pointer grid-cols-2 gap-3 rounded-2xl p-5 transition-shadow duration-500 ${
                         active
-                          ? "border-brand bg-brand"
-                          : "border-line-strong bg-white hover:border-ink"
+                          ? "shadow-[0_0_0_3px_var(--color-ink)]"
+                          : "hover:shadow-[0_0_0_2px_var(--color-ink)]"
                       }`}
+                      style={{ background: t.bg, color: t.fg }}
                     >
                       {item.services.map((entry) => {
                         const on = entry.slug === serviceSlug;
@@ -195,10 +202,8 @@ export default function Explorer({
                             key={entry.slug}
                             className={`flex items-center justify-center rounded-xl border transition-colors duration-500 ${
                               on
-                                ? "border-lime bg-lime text-ink"
-                                : active
-                                  ? "border-white/25 text-white"
-                                  : "border-line bg-paper text-ink-soft"
+                                ? "border-white bg-white text-ink"
+                                : "border-current/20 bg-white/10"
                             }`}
                           >
                             <ServiceIcon
@@ -222,6 +227,7 @@ export default function Explorer({
               const dimmed = pillarKey !== null && !active;
               const y = baseY - (index * gap + (active ? 24 : 0)) * RISE;
               const x = CENTER_X + PLATE * Math.SQRT1_2;
+              const t = tone(index);
 
               return (
                 <button
@@ -247,9 +253,8 @@ export default function Explorer({
                   />
                   <span
                     aria-hidden
-                    className={`h-1.5 w-1.5 rounded-full transition-colors ${
-                      active ? "bg-brand" : "bg-ink-soft"
-                    }`}
+                    className="h-2.5 w-2.5 rounded-full ring-2 ring-paper"
+                    style={{ background: t.bg, boxShadow: `0 0 0 1px ${t.edge}` }}
                   />
                   <span className="pl-3">
                     <span className="block text-[11px] tabular-nums text-muted">
@@ -345,7 +350,10 @@ export default function Explorer({
 
         <div key={`${pillarKey}-${serviceSlug}`} className="mt-5 animate-fade-up">
           {service && pillar ? (
-            <ServiceDetail service={service} />
+            <ServiceDetail
+              service={service}
+              index={pillars.indexOf(pillar)}
+            />
           ) : pillar ? (
             <PillarDetail
               pillar={pillar}
@@ -375,11 +383,16 @@ function Overview({
           <button
             type="button"
             onClick={() => onOpen(pillar.key)}
-            className="group grid w-full grid-cols-[2.5rem_minmax(0,1fr)_auto] items-center gap-4 border-b border-line py-5 text-left"
+            className="group grid w-full grid-cols-[2.25rem_minmax(0,1fr)_auto] items-center gap-4 border-b border-line py-5 text-left"
           >
-            <span className="text-xs tabular-nums text-muted">{pad(index)}</span>
+            <span
+              className="flex h-9 w-9 items-center justify-center rounded-lg text-xs font-semibold tabular-nums transition-transform group-hover:-translate-y-0.5"
+              style={{ background: tone(index).bg, color: tone(index).fg }}
+            >
+              {pad(index)}
+            </span>
             <span>
-              <span className="block text-xl font-semibold tracking-tight transition-colors group-hover:text-brand">
+              <span className="block text-xl font-semibold tracking-tight">
                 {pillar.title}
               </span>
               <span className="mt-0.5 block text-sm text-muted">
@@ -410,7 +423,10 @@ function PillarDetail({
 }) {
   return (
     <>
-      <p className="text-xs tabular-nums text-brand">
+      <p
+        className="inline-flex rounded-full px-3 py-1 text-xs font-medium tabular-nums"
+        style={{ background: tone(index).bg, color: tone(index).fg }}
+      >
         {pad(index)} · {pillar.question}
       </p>
       <h3 className="font-display mt-3 text-4xl sm:text-5xl">{pillar.title}</h3>
@@ -428,7 +444,10 @@ function PillarDetail({
               onClick={() => onOpen(service.slug)}
               className="group flex w-full items-center gap-4 rounded-2xl border border-line bg-white p-4 text-left transition-colors hover:border-ink"
             >
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-paper-deep text-brand">
+              <span
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-ink"
+                style={{ background: tone(index).soft }}
+              >
                 <ServiceIcon name={service.icon} size={20} />
               </span>
               <span className="min-w-0 flex-1">
@@ -455,11 +474,20 @@ function PillarDetail({
   );
 }
 
-function ServiceDetail({ service }: { service: ExplorerService }) {
+function ServiceDetail({
+  service,
+  index,
+}: {
+  service: ExplorerService;
+  index: number;
+}) {
   return (
     <>
       <div className="flex items-center gap-3">
-        <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand text-white">
+        <span
+          className="flex h-10 w-10 items-center justify-center rounded-xl"
+          style={{ background: tone(index).bg, color: tone(index).fg }}
+        >
           <ServiceIcon name={service.icon} size={18} />
         </span>
         {service.summary && (

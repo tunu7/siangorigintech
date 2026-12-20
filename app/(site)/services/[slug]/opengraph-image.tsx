@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { getContent } from "@/lib/content";
-import { findService, serviceSlug } from "@/lib/content-schema";
+import { findService, serviceSlug, servicesByPillar } from "@/lib/content-schema";
 import { ogContentType, ogImage, ogSize } from "@/lib/og";
 
 export const size = ogSize;
@@ -20,11 +20,18 @@ export default async function Image({
 }: {
   params: Promise<{ slug: string }>;
 }) {
-  const service = findService(await getContent("services"), (await params).slug);
+  const services = await getContent("services");
+  const service = findService(services, (await params).slug);
   if (!service) notFound();
+
+  // Highlights the service's own layer in the stack.
+  const layer = servicesByPillar(services).findIndex((pillar) =>
+    pillar.services.some((item) => item.title === service.title)
+  );
 
   return ogImage({
     eyebrow: `Services · ${service.summary}`,
     title: service.title,
+    layer: layer >= 0 ? layer : undefined,
   });
 }
