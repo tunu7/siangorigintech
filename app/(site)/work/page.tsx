@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import ContactCTA from "@/app/components/ContactCTA";
-import ProjectGrid from "@/app/components/ProjectGrid";
+import ProjectAccordion from "@/app/components/ProjectAccordion";
 import { Container, PageHeader } from "@/app/components/ui";
 import { getContent } from "@/lib/content";
 import { mediaUrl } from "@/lib/media";
@@ -67,7 +67,7 @@ export default async function WorkPage() {
       <Container>
 
         <div className="py-16 sm:py-24">
-          <ProjectGrid projects={projects} />
+          <ProjectAccordion projects={projects} />
         </div>
       </Container>
 

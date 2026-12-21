@@ -1,22 +1,19 @@
 import { getContent } from "@/lib/content";
-import Explorer from "./Explorer";
-import { explorerPillars } from "./explorer-data";
 import { Reveal } from "./motion";
+import ServiceAccordion from "./ServiceAccordion";
 import { Container, SectionHeading, TextLink } from "./ui";
 
-// The service catalogue as an exploded map: the whole business first, then
-// a layer, then a single service.
+// Every service as a picture panel, straight under the hero.
 export default async function Services() {
   const [home, services] = await Promise.all([
     getContent("home"),
     getContent("services"),
   ]);
 
-  const pillars = explorerPillars(services, "/");
-  if (!pillars.length) return null;
+  if (!services.categories.length) return null;
 
   return (
-    <section id="map" className="scroll-mt-20 border-t border-line py-24 sm:py-32">
+    <section id="map" className="scroll-mt-20 border-t border-line py-14 sm:py-16">
       <Container>
         <Reveal>
           <SectionHeading
@@ -28,8 +25,8 @@ export default async function Services() {
           </SectionHeading>
         </Reveal>
 
-        <div className="mt-14 sm:mt-20">
-          <Explorer pillars={pillars} allLabel="All services" />
+        <div className="mt-12 sm:mt-14">
+          <ServiceAccordion services={services} from="/" />
         </div>
       </Container>
     </section>

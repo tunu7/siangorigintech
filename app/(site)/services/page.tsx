@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import ContactCTA from "@/app/components/ContactCTA";
 import ServiceCard from "@/app/components/ServiceCard";
 import { Reveal } from "@/app/components/motion";
-import Explorer from "@/app/components/Explorer";
-import { explorerPillars } from "@/app/components/explorer-data";
+import ServiceAccordion from "@/app/components/ServiceAccordion";
 import { tone } from "@/app/components/tones";
 import { Container, Eyebrow, PageHeader } from "@/app/components/ui";
 import { getContent } from "@/lib/content";
@@ -73,10 +72,7 @@ export default async function ServicesPage() {
 
       <Container>
         <section className="py-20 sm:py-28">
-          <Explorer
-            pillars={explorerPillars(services, "/services")}
-            allLabel="All services"
-          />
+          <ServiceAccordion services={services} from="/services" />
         </section>
 
         {/* The full index, for scanning and for search engines. */}

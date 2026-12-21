@@ -114,32 +114,3 @@ body {
     transform: none;
   }
 }
-
-/* Hero drawing: the layers drift apart and back together. --spread is
-   registered so it can be animated. */
-@property --spread {
-  syntax: "<length>";
-  inherits: true;
-  initial-value: 64px;
-}
-
-@keyframes breathe {
-  0%,
-  100% {
-    --spread: 40px;
-  }
-  50% {
-    --spread: 92px;
-  }
-}
-
-.breathe {
-  animation: breathe 7s ease-in-out infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .breathe {
-    animation: none;
-    --spread: 72px;
-  }
-}

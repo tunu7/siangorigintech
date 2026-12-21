@@ -1,6 +1,6 @@
 import { getContent } from "@/lib/content";
 import { listPublishedProjects } from "@/lib/projects";
-import ProjectGrid from "./ProjectGrid";
+import ProjectAccordion from "./ProjectAccordion";
 import { Reveal } from "./motion";
 import { Container, SectionHeading, TextLink } from "./ui";
 
@@ -21,7 +21,7 @@ export default async function Work() {
           </SectionHeading>
         </Reveal>
 
-        <ProjectGrid projects={projects} />
+        <ProjectAccordion projects={projects} />
       </Container>
     </section>
   );
