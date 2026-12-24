@@ -122,13 +122,13 @@ const defaults = {
     ctaButton: "Start a conversation",
   },
   home: {
-    heroBadge: "Apps · Websites · AI · Digital Marketing",
-    heroTitle: "Technology and marketing —",
-    heroHighlight: "built to grow your business.",
+    heroBadge: "Agentic AI · AI Agents · Automation",
+    heroTitle: "AI agents and automation",
+    heroHighlight: "that do the busywork for you.",
     heroText:
-      "Siang Origin builds mobile apps, custom websites, AI agents, workflow automations and digital marketing campaigns. One team. Clear results. From Itanagar, for businesses everywhere.",
-    heroPrimaryCta: "Start a project",
-    heroSecondaryCta: "Explore services",
+      "Siang Origin builds AI agents and automated workflows that answer customers, follow up leads and move data between your tools, with a person in charge where it matters. We build the apps, websites and marketing around them too.",
+    heroPrimaryCta: "Automate my business",
+    heroSecondaryCta: "See what we build",
     heroPanelTitle: "What we do",
     marquee: [
       "Mobile apps",
@@ -166,10 +166,65 @@ const defaults = {
           "Mobile app development, Custom software & dashboards, AI agents & automation, Digital marketing at scale",
       },
     ],
+    agentsEyebrow: "Agentic AI",
+    agentsTitle: "From simple automation to AI that gets work done.",
+    agentsText:
+      "Not every task needs AI. We pick the simplest of these that does the job.",
+    levels: [
+      {
+        title: "Workflow automation",
+        description:
+          "Fixed steps that run on their own. A form comes in, the record is saved, the team is told and the customer gets a reply.",
+      },
+      {
+        title: "AI agents",
+        description:
+          "An assistant that understands a message written in everyday words, answers from your information and passes to a person when it should.",
+      },
+      {
+        title: "Agentic AI",
+        description:
+          "Agents that plan several steps and use your tools to finish a task, within limits you set and with your approval where it counts.",
+      },
+    ],
+    useCasesTitle: "What you can hand over",
+    useCases: [
+      {
+        title: "Customer questions",
+        description:
+          "Replies on WhatsApp, Telegram or your website at any hour, with a person taking over the hard ones.",
+      },
+      {
+        title: "Lead follow-up",
+        description:
+          "Ask the first questions, sort serious enquiries and put them in your CRM.",
+      },
+      {
+        title: "Bookings and orders",
+        description:
+          "Take the details, confirm them and send reminders without retyping anything.",
+      },
+      {
+        title: "Payment reminders",
+        description:
+          "Polite, timed messages for unpaid bills, which stop when a bill is marked paid.",
+      },
+      {
+        title: "Reports",
+        description:
+          "Pull numbers from your tools and send a plain summary on a schedule.",
+      },
+      {
+        title: "Internal assistant",
+        description:
+          "Let staff ask questions about your own documents and processes.",
+      },
+    ],
+    agentsCta: "Tell us the task",
     servicesEyebrow: "Services",
-    servicesTitle: "Six services that move the needle.",
+    servicesTitle: "AI and automation first. Everything else to match.",
     servicesText:
-      "Build products customers use, bring them in with great marketing, and run your business smarter with AI. Six focused services — use one, or let one team handle everything.",
+      "Start with an AI agent or an automated workflow. Add the app, website or marketing around it when you need them, from the same team.",
     servicesLink: "View all services",
     goalsEyebrow: "Where to start",
     goalsTitle: "Tell us the goal. We'll build the solution.",
@@ -257,6 +312,11 @@ const defaults = {
     faqEyebrow: "FAQ",
     faqTitle: "Questions, answered.",
     faqs: [
+      {
+        question: "What is the difference between automation, an AI agent and agentic AI?",
+        answer:
+          "Automation follows fixed steps. An AI agent understands everyday language and answers or acts on it. Agentic AI plans several steps and uses your tools to finish a task, within limits you set. Many businesses need only the first or second.",
+      },
       {
         question: "Do you work with businesses outside Arunachal Pradesh?",
         answer:
@@ -604,6 +664,14 @@ export const SECTIONS: Record<
       { type: "textarea", key: "heroText", label: "Intro" },
       { type: "text", key: "heroPrimaryCta", label: "Primary button", required: true },
       { type: "text", key: "heroSecondaryCta", label: "Secondary button", required: true, hint: "Scrolls to the service map." },
+      { type: "heading", label: "AI and automation" },
+      { type: "text", key: "agentsEyebrow", label: "Eyebrow" },
+      { type: "text", key: "agentsTitle", label: "Title" },
+      { type: "textarea", key: "agentsText", label: "Text" },
+      titled("Level", 3, "levels", "Levels"),
+      { type: "text", key: "useCasesTitle", label: "Examples heading" },
+      titled("Example", 6, "useCases", "Examples"),
+      { type: "text", key: "agentsCta", label: "Button label", required: true },
       { type: "heading", label: "Service map" },
       { type: "text", key: "servicesEyebrow", label: "Eyebrow" },
       { type: "text", key: "servicesTitle", label: "Title" },

@@ -13,11 +13,18 @@ import ServiceArt from "./ServiceArt";
 export default function ServiceAccordion({
   services,
   from,
+  first,
 }: {
   services: Sections["services"];
   from: string;
+  // A pillar to show ahead of the rest. Colours stay with their pillar.
+  first?: string;
 }) {
-  const items = servicesByPillar(services).flatMap((pillar, index) =>
+  const groups = servicesByPillar(services)
+    .map((pillar, index) => ({ ...pillar, index }))
+    .sort((a, b) => Number(b.key === first) - Number(a.key === first));
+
+  const items = groups.flatMap(({ index, ...pillar }) =>
     pillar.services.map((service) => {
       const slug = serviceSlug(service.title);
       return {

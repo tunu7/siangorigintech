@@ -26,7 +26,7 @@ export default async function Services() {
         </Reveal>
 
         <div className="mt-12 sm:mt-14">
-          <ServiceAccordion services={services} from="/" />
+          <ServiceAccordion services={services} from="/" first="intelligence" />
         </div>
       </Container>
     </section>
