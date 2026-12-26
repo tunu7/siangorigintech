@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist } from "next/font/google";
+import Analytics from "@/app/components/Analytics";
 import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
@@ -35,6 +36,7 @@ export default function RootLayout({
           <style>{`[data-reveal]{opacity:1;transform:none}`}</style>
         </noscript>
         {children}
+        <Analytics />
       </body>
     </html>
   );

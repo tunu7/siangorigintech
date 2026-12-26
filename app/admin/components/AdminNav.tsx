@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import Logo from "@/app/components/Logo";
 import {
+  BarChart3,
   ExternalLink,
   LayoutGrid,
   LogOut,
@@ -33,6 +34,7 @@ export default function AdminNav({
       area.key === focus || area.parts.some((part) => part.match(pathname))
   );
   const onMap = pathname === "/admin" && !focus;
+  const onAnalytics = pathname === "/admin/analytics";
 
   const itemClass = (active: boolean) =>
     `flex items-center gap-2.5 rounded-lg px-3 py-1.5 text-[13px] transition-colors ${
@@ -66,6 +68,21 @@ export default function AdminNav({
           className={onMap ? "text-ink" : "text-muted"}
         />
         <span className="flex-1">Overview</span>
+      </Link>
+
+      <Link
+        href="/admin/analytics"
+        onClick={() => setOpen(false)}
+        aria-current={onAnalytics ? "page" : undefined}
+        className={itemClass(onAnalytics)}
+      >
+        <BarChart3
+          size={16}
+          strokeWidth={1.75}
+          aria-hidden
+          className={onAnalytics ? "text-ink" : "text-muted"}
+        />
+        <span className="flex-1">Analytics</span>
       </Link>
 
       <p className="px-3 pb-1 pt-4 text-[11px] font-medium text-muted">Areas</p>

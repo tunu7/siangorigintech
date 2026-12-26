@@ -32,6 +32,16 @@ updates immediately while pages stay statically cached.
 Resumes go straight from the browser to Blob, so files never pass through
 the Vercel Function (4.5MB request body limit).
 
+## Analytics
+
+`/admin/analytics` shows first-party, cookieless analytics stored in Neon
+(`analytics_*` tables, migration `0008`). `app/components/Analytics.tsx`
+sends page views, time on page, scroll depth, clicks and Web Vitals to
+`/api/track`. No IP address is stored; the visitor id is a hash that
+changes daily, so someone returning on another day counts again. Bots,
+preview deployments, development, and browsers that have signed in to the
+admin are not counted.
+
 ## Performance notes
 
 - Public pages are static and re-render instantly when admin content

@@ -6,6 +6,7 @@ import { upload } from "@vercel/blob/client";
 import { FileText, Loader2, Upload } from "lucide-react";
 import { Field, FormError, inputClass } from "@/app/components/form";
 import { buttonClass } from "@/app/components/ui";
+import { track } from "@/lib/track";
 import { MAX_RESUME_BYTES, resumePrefix } from "@/lib/applications";
 
 type Status = "idle" | "uploading" | "submitting" | "success";
@@ -100,6 +101,7 @@ export default function ApplyForm({ slug }: { slug: string }) {
       }
 
       setStatus("success");
+      track("application_sent", slug);
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (error) {
       setStatus("idle");

@@ -1,3 +1,4 @@
+import TrackEvent from "@/app/components/TrackEvent";
 import Footer from "@/app/components/Footer";
 import Navbar from "@/app/components/Navbar";
 import { getContent } from "@/lib/content";
@@ -24,6 +25,7 @@ export default async function NotFound() {
         </PageHeader>
       </main>
 
+      <TrackEvent name="not_found" />
       <Footer />
     </div>
   );

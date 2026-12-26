@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Plus } from "lucide-react";
+import { visitorSummary } from "@/lib/analytics";
 import { overviewData } from "@/lib/admin-queries";
 import { crmOverview, dueTaskCount } from "@/lib/crm";
 import { requireAdmin } from "@/lib/auth";
@@ -59,8 +60,13 @@ export default async function OverviewPage({
   const { area: areaParam } = await searchParams;
   const focus = isAreaKey(areaParam) ? areaParam : null;
 
-  const [{ stats, applications, enquiries, jobs }, dueTasks, crm] =
-    await Promise.all([overviewData(), dueTaskCount(), safeCrm()]);
+  const [{ stats, applications, enquiries, jobs }, dueTasks, crm, visitors] =
+    await Promise.all([
+      overviewData(),
+      dueTaskCount(),
+      safeCrm(),
+      visitorSummary(),
+    ]);
 
   const pageCount = Object.keys(SECTIONS).length - 1;
 
@@ -155,6 +161,31 @@ export default async function OverviewPage({
               Four areas. Pick one to see its parts and what’s waiting.
             </p>
           </header>
+
+          {visitors && (
+            <Link
+              href="/admin/analytics"
+              className={`${card} group mb-4 flex flex-wrap items-center gap-x-10 gap-y-3 px-6 py-4 transition-colors hover:border-ink`}
+            >
+              {[
+                [visitors.live, "on the site now"],
+                [visitors.today, "visitors today"],
+                [visitors.week, "visitors in 7 days"],
+                [visitors.views, "page views in 7 days"],
+              ].map(([value, text]) => (
+                <span key={text} className="flex items-baseline gap-2">
+                  <span className="font-display text-2xl tabular-nums">
+                    {value}
+                  </span>
+                  <span className="text-xs text-muted">{text}</span>
+                </span>
+              ))}
+              <span className="ml-auto inline-flex items-center gap-1 text-xs text-muted group-hover:text-ink">
+                All analytics
+                <ArrowRight size={13} strokeWidth={1.75} aria-hidden />
+              </span>
+            </Link>
+          )}
 
           {/* The map. */}
           <div className="grid gap-4 md:grid-cols-2">

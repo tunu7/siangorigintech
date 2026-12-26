@@ -1,9 +1,10 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect } from "react";
 import { Loader2 } from "lucide-react";
 import { Field, FormError, inputClass } from "@/app/components/form";
 import { buttonClass } from "@/app/components/ui";
+import { track } from "@/lib/track";
 import { sendEnquiry, type ContactState } from "./actions";
 
 export type ServiceOption = { slug: string; title: string };
@@ -31,6 +32,10 @@ export default function ContactForm({
     sendEnquiry,
     {}
   );
+
+  useEffect(() => {
+    if (state.sent) track("contact_sent");
+  }, [state.sent]);
 
   if (state.sent) {
     return (
