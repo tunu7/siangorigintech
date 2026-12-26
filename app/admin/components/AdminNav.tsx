@@ -19,8 +19,10 @@ type Counts = Record<BadgeKey, number>;
 
 export default function AdminNav({
   counts,
+  logo: logoSrc,
 }: {
   counts: Counts;
+  logo?: string;
 }) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -169,7 +171,7 @@ export default function AdminNav({
 
   const logo = (
     <Link href="/admin" className="flex items-center gap-3">
-      <Logo className="h-6 w-auto" />
+      <Logo src={logoSrc} className="h-6 w-auto" />
       <span className="text-sm font-medium">Admin</span>
     </Link>
   );

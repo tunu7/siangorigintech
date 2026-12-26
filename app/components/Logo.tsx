@@ -3,9 +3,28 @@ import { useId } from "react";
 /**
  * The Siang Origin mountain mark. The dark peak follows `currentColor`, so
  * it reads on both paper and ink backgrounds; the green peak is fixed.
+ * A logo uploaded in Site settings (`src`) replaces it.
  */
-export default function Logo({ className = "h-7 w-auto" }: { className?: string }) {
+export default function Logo({
+  className = "h-7 w-auto",
+  src,
+}: {
+  className?: string;
+  src?: string;
+}) {
   const gradientId = useId();
+
+  if (src) {
+    return (
+      // Already small, and often SVG, so it skips image optimisation.
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        src={src}
+        alt="Siang Origin logo"
+        className={`${className} max-w-48 object-contain`}
+      />
+    );
+  }
 
   return (
     <svg

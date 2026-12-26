@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Navbar from "@/app/components/Navbar";
 import Footer from "@/app/components/Footer";
 import { getContent } from "@/lib/content";
+import { logoUrl } from "@/lib/media";
 import { JsonLd, organizationJsonLd, pageMetadata } from "@/lib/seo";
 
 // Public pages are static. Admin saves refresh them instantly; this hourly
@@ -53,13 +54,15 @@ export default async function SiteLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const [{ shortName, navCta, navCtaHref, nav }, organization] =
+  const [{ shortName, logo, navCta, navCtaHref, nav }, organization] =
     await Promise.all([getContent("settings"), organizationJsonLd()]);
 
   return (
     <div className="flex min-h-screen flex-col">
       <JsonLd data={organization} />
-      <Navbar brand={{ shortName, navCta, navCtaHref, nav }} />
+      <Navbar
+        brand={{ shortName, logo: logoUrl(logo), navCta, navCtaHref, nav }}
+      />
 
       <main className="flex-1">{children}</main>
 

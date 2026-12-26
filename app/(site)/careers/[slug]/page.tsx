@@ -8,6 +8,7 @@ import {
   PageHeader,
 } from "@/app/components/ui";
 import { getContent } from "@/lib/content";
+import { logoUrl } from "@/lib/media";
 import { getOpenJob, listOpenJobs, type Job } from "@/lib/jobs";
 import {
   breadcrumbJsonLd,
@@ -65,7 +66,7 @@ const htmlList = (title: string, items: string[]) =>
 
 // Google for Jobs structured data. Free-text fields are mapped to the
 // schema.org vocabulary on a best-effort basis.
-function jobPostingJsonLd(job: Job, site: { name: string; location: string }) {
+function jobPostingJsonLd(job: Job, site: { name: string; location: string; logo: string }) {
   const remote = /remote/i.test(job.location);
   const employmentType = EMPLOYMENT_TYPES.find(([pattern]) =>
     pattern.test(job.type)
@@ -107,7 +108,7 @@ function jobPostingJsonLd(job: Job, site: { name: string; location: string }) {
       "@id": ORGANIZATION_ID,
       name: site.name,
       sameAs: absoluteUrl("/"),
-      logo: absoluteUrl("/apple-icon.png"),
+      logo: absoluteUrl(logoUrl(site.logo) ?? "/apple-icon.png"),
     },
     directApply: true,
     url: absoluteUrl(`/careers/${job.slug}`),

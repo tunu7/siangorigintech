@@ -1,9 +1,11 @@
 import { Suspense } from "react";
 import { dueTaskCount } from "@/lib/crm";
+import { getContent } from "@/lib/content";
 import { sql } from "@/lib/db";
+import { logoUrl } from "@/lib/media";
 import AdminNav from "./AdminNav";
 
-async function NavWithCounts() {
+async function NavWithCounts({ logo }: { logo?: string }) {
   let counts = { applications: 0, enquiries: 0, tasks: 0 };
 
   try {
@@ -22,18 +24,23 @@ async function NavWithCounts() {
   // the other counts.
   counts.tasks = await dueTaskCount();
 
-  return <AdminNav counts={counts} />;
+  return <AdminNav counts={counts} logo={logo} />;
 }
 
 // Sidebar navigation. Counts stream in without blocking the page.
-export default function AdminHeader() {
+export default async function AdminHeader() {
+  const logo = logoUrl((await getContent("settings")).logo);
+
   return (
     <Suspense
       fallback={
-        <AdminNav counts={{ applications: 0, enquiries: 0, tasks: 0 }} />
+        <AdminNav
+          counts={{ applications: 0, enquiries: 0, tasks: 0 }}
+          logo={logo}
+        />
       }
     >
-      <NavWithCounts />
+      <NavWithCounts logo={logo} />
     </Suspense>
   );
 }

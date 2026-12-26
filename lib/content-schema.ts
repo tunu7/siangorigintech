@@ -2,6 +2,8 @@
 // the schema drives both the admin editor and server-side validation,
 // and `defaults` is what the site shows until a section is edited.
 
+import { isLogoPath } from "@/lib/media";
+
 type TextField = {
   type: "text" | "textarea" | "email" | "link";
   key: string;
@@ -23,6 +25,7 @@ export type SimpleField = TextField | SelectField;
 export type FieldDef =
   | SimpleField
   | { type: "lines"; key: string; label: string; hint?: string }
+  | { type: "logo"; key: string; label: string; hint?: string }
   | {
       type: "group";
       key: string;
@@ -63,6 +66,8 @@ const defaults = {
   settings: {
     name: "Siang Origin Technologies",
     shortName: "Siang Origin",
+    // Pathname of an uploaded logo; empty shows the built-in mark.
+    logo: "",
     tagline: "Mobile apps, websites, AI and digital marketing — built for growth.",
     location: "Itanagar, Arunachal Pradesh",
     contactEmail: "hello@siangorigin.com",
@@ -589,6 +594,12 @@ export const SECTIONS: Record<
       { type: "text", key: "name", label: "Company name", required: true },
       { type: "text", key: "shortName", label: "Short name", hint: "Shown in the navbar.", required: true },
       { type: "text", key: "tagline", label: "Tagline" },
+      {
+        type: "logo",
+        key: "logo",
+        label: "Logo",
+        hint: "SVG or transparent PNG, up to 1MB, without empty space around it. Press Save changes to publish. Browser tab icons don't change.",
+      },
       { type: "text", key: "location", label: "Location" },
       { type: "email", key: "contactEmail", label: "Contact email", required: true },
       { type: "email", key: "careersEmail", label: "Careers email", required: true },
@@ -881,7 +892,9 @@ export function normalizeSection<K extends SectionKey>(
     const value = input[field.key];
     const fallback = base[field.key];
 
-    if (field.type === "lines") {
+    if (field.type === "logo") {
+      base[field.key] = isLogoPath(value) ? value : fallback;
+    } else if (field.type === "lines") {
       base[field.key] = Array.isArray(value)
         ? value
             .filter((line): line is string => typeof line === "string")
@@ -948,7 +961,13 @@ export function validateSection(key: SectionKey, data: unknown) {
   const values = data as Record<string, ContentValue>;
 
   for (const field of SECTIONS[key].fields) {
-    if (field.type === "heading" || field.type === "lines") continue;
+    if (
+      field.type === "heading" ||
+      field.type === "lines" ||
+      field.type === "logo"
+    ) {
+      continue;
+    }
 
     if (field.type === "group") {
       const items = values[field.key] as Record<string, string>[];

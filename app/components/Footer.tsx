@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getContent } from "@/lib/content";
 import { isExternalLink, serviceSlug } from "@/lib/content-schema";
 import Logo from "./Logo";
+import { logoUrl } from "@/lib/media";
 import { Container } from "./ui";
 
 const labelClass =
@@ -18,7 +19,7 @@ export default async function Footer() {
       <Container className="pt-16 pb-10">
         <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1.4fr)_minmax(0,0.8fr)_minmax(0,1fr)]">
           <div>
-            <Logo className="h-9 w-auto" />
+            <Logo src={logoUrl(site.logo)} className="h-9 w-auto" />
             <p className="font-display mt-5 text-3xl">{site.name}</p>
             {site.tagline && (
               <p className="mt-3 text-sm text-muted">{site.tagline}</p>

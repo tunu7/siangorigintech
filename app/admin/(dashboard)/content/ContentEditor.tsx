@@ -8,6 +8,7 @@ import type {
 } from "@/lib/content-schema";
 import type { FormState } from "@/app/admin/actions";
 import { resetContent, saveContent } from "./actions";
+import LogoField from "./LogoField";
 
 type Values = Record<string, ContentValue>;
 
@@ -177,6 +178,17 @@ function FieldInput({
   value: ContentValue | undefined;
   onChange: (value: ContentValue) => void;
 }) {
+  if (field.type === "logo") {
+    return (
+      <LogoField
+        label={field.label}
+        hint={field.hint}
+        value={(value as string | undefined) ?? ""}
+        onChange={onChange}
+      />
+    );
+  }
+
   if (field.type === "lines") {
     const lines = (value as string[] | undefined) ?? [];
 

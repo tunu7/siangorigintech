@@ -2,6 +2,7 @@ import "server-only";
 
 import type { Metadata } from "next";
 import { getContent } from "@/lib/content";
+import { logoUrl } from "@/lib/media";
 import { absoluteUrl } from "@/lib/site";
 
 const ORGANIZATION_ID = absoluteUrl("/#organization");
@@ -77,9 +78,9 @@ export async function organizationJsonLd() {
         url: absoluteUrl("/"),
         logo: {
           "@type": "ImageObject",
-          url: absoluteUrl("/apple-icon.png"),
-          width: 180,
-          height: 180,
+          ...(logoUrl(site.logo)
+            ? { url: absoluteUrl(logoUrl(site.logo)!) }
+            : { url: absoluteUrl("/apple-icon.png"), width: 180, height: 180 }),
         },
         description: site.metaDescription,
         email: site.contactEmail,

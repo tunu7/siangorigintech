@@ -12,6 +12,7 @@ export default function Navbar({
 }: {
   brand: {
     shortName: string;
+    logo?: string;
     navCta: string;
     navCtaHref: string;
     nav: { label: string; href: string }[];
@@ -51,7 +52,7 @@ export default function Navbar({
     >
       <Container className="flex h-16 items-center justify-between sm:h-20">
         <Link href="/" className="flex items-center gap-3">
-          <Logo className="h-6 w-auto" />
+          <Logo src={brand.logo} className="h-6 w-auto" />
           <span className="text-sm font-medium tracking-tight">
             {brand.shortName}
           </span>
