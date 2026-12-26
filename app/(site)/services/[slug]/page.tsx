@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Check } from "lucide-react";
 import ContactCTA from "@/app/components/ContactCTA";
+import ServiceArt, { ServiceSteps } from "@/app/components/ServiceArt";
 import ServiceCard from "@/app/components/ServiceCard";
 import ServiceIcon from "@/app/components/ServiceIcon";
 import { Reveal } from "@/app/components/motion";
@@ -151,8 +152,22 @@ export default async function ServicePage({ params }: ServicePageProps) {
             </div>
           </div>
 
+          <div className="animate-fade-up space-y-4 self-end [animation-delay:260ms]">
+          <div
+            data-play
+            className="relative aspect-square overflow-hidden rounded-3xl"
+          >
+            <ServiceArt
+              icon={service.icon}
+              index={pillar ? pillars.indexOf(pillar) : 0}
+            />
+            <div className="absolute inset-x-0 bottom-0 p-4">
+              <ServiceSteps icon={service.icon} />
+            </div>
+          </div>
+
           {outcomes.length > 0 && (
-            <div className="animate-fade-up self-end rounded-3xl border border-line bg-white p-8 [animation-delay:260ms]">
+            <div className="rounded-3xl border border-line bg-white p-8">
               <Eyebrow>What you get</Eyebrow>
               <ul className="mt-6 space-y-4">
                 {outcomes.map((outcome) => (
@@ -169,6 +184,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
               </ul>
             </div>
           )}
+          </div>
         </Container>
       </section>
 

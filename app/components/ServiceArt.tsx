@@ -24,7 +24,7 @@ export default function ServiceArt({
       <rect width="600" height="600" fill={t.bg} />
       <circle cx="470" cy="90" r="210" fill="#fff" opacity="0.12" />
       <circle cx="80" cy="470" r="250" fill={t.edge} opacity="0.45" />
-      <g transform="translate(69 4) scale(0.77)">
+      <g transform="translate(114 46) scale(0.62)">
         <Scene t={t} />
       </g>
     </svg>
@@ -32,6 +32,42 @@ export default function ServiceArt({
 }
 
 type SceneProps = { t: Tone };
+
+// Seconds into the loop at which a part starts moving. The motion itself is
+// in globals.css and only runs inside a `data-play` element.
+const at = (seconds: number) => ({ animationDelay: `${seconds}s` });
+
+// What each picture is showing, in three steps.
+const STEPS: Record<string, string[]> = {
+  code: ["Design", "Build", "On their phone"],
+  monitor: ["Visitor arrives", "Explores", "Enquires"],
+  megaphone: ["Campaign", "Reach", "Leads"],
+  cart: ["Your list", "Send", "Replies"],
+  bot: ["Customer asks", "AI thinks", "Answered"],
+  trending: ["Something happens", "Tools connect", "Done for you"],
+};
+
+export function ServiceSteps({ icon }: { icon: string }) {
+  const steps = STEPS[icon];
+  if (!steps) return null;
+
+  return (
+    <ol className="flex flex-wrap gap-1.5 text-xs font-medium">
+      {steps.map((step, i) => (
+        <li
+          key={step}
+          className="art-step flex items-center gap-1.5 rounded-full bg-black/55 py-1 pr-3 pl-1 text-white"
+          style={at(i * 2)}
+        >
+          <span className="flex h-5 w-5 items-center justify-center rounded-full bg-white text-[11px] text-ink">
+            {i + 1}
+          </span>
+          {step}
+        </li>
+      ))}
+    </ol>
+  );
+}
 
 const PAPER = "#fafaf9";
 const INK = "#18181b";
@@ -43,10 +79,12 @@ function Phone({ t }: SceneProps) {
       <rect x="208" y="54" width="184" height="362" rx="34" fill={INK} />
       <rect x="218" y="64" width="164" height="342" rx="26" fill={PAPER} />
       <rect x="268" y="74" width="64" height="16" rx="8" fill={INK} />
-      <rect x="234" y="108" width="132" height="84" rx="16" fill={t.edge} />
+      <rect className="art-pop" x="234" y="108" width="132" height="84" rx="16" fill={t.edge} />
       {[0, 1, 2, 3, 4, 5].map((i) => (
         <rect
           key={i}
+          className="art-pop"
+          style={at(0.4 + i * 0.25)}
           x={234 + (i % 3) * 48}
           y={208 + Math.floor(i / 3) * 48}
           width="36"
@@ -57,7 +95,7 @@ function Phone({ t }: SceneProps) {
       ))}
       <rect x="234" y="312" width="132" height="12" rx="6" fill="#dededb" />
       <rect x="234" y="334" width="92" height="12" rx="6" fill="#dededb" />
-      <rect x="234" y="362" width="132" height="28" rx="14" fill={INK} />
+      <rect className="art-press" style={at(3)} x="234" y="362" width="132" height="28" rx="14" fill={INK} />
     </g>
   );
 }
@@ -71,15 +109,18 @@ function Browser({ t }: SceneProps) {
       {[0, 1, 2].map((i) => (
         <circle key={i} cx={150 + i * 18} cy="140" r="5" fill="#dededb" />
       ))}
-      <rect x="146" y="166" width="308" height="96" rx="12" fill={t.bg} />
-      <rect x="166" y="190" width="150" height="14" rx="7" fill={t.fg} />
-      <rect x="166" y="216" width="100" height="10" rx="5" fill={t.fg} opacity="0.6" />
+      <rect className="art-rise" x="146" y="166" width="308" height="96" rx="12" fill={t.bg} />
+      <rect className="art-grow" style={at(0.5)} x="166" y="190" width="150" height="14" rx="7" fill={t.fg} />
+      <rect className="art-grow" style={at(0.8)} x="166" y="216" width="100" height="10" rx="5" fill={t.fg} opacity="0.6" />
       {[0, 1, 2].map((i) => (
-        <g key={i}>
+        <g key={i} className="art-rise" style={at(1.2 + i * 0.3)}>
           <rect x={146 + i * 106} y="278" width="96" height="56" rx="10" fill="#f1f1ef" />
           <rect x={146 + i * 106} y="346" width="70" height="10" rx="5" fill="#dededb" />
         </g>
       ))}
+      <g className="art-cursor" style={at(2)}>
+        <path d="M300 300 L300 340 L311 330 L319 348 L329 343 L321 326 L336 325 Z" fill={INK} stroke={PAPER} strokeWidth="4" strokeLinejoin="round" />
+      </g>
     </g>
   );
 }
@@ -96,6 +137,8 @@ function Broadcast({ t }: SceneProps) {
         {[34, 66, 98].map((r) => (
           <path
             key={r}
+            className="art-wave"
+            style={at(r / 100)}
             d={`M ${386 + r * 0.3} ${220 - r} q ${r * 0.7} ${r} 0 ${r * 2}`}
             fill="none"
             stroke={t.fg}
@@ -105,8 +148,21 @@ function Broadcast({ t }: SceneProps) {
           />
         ))}
       </g>
-      <circle cx="224" cy="104" r="30" fill={t.edge} />
-      <circle cx="396" cy="356" r="22" fill={PAPER} />
+      <circle className="art-float" cx="224" cy="104" r="30" fill={t.edge} />
+      <circle className="art-float" style={at(1.5)} cx="396" cy="356" r="22" fill={PAPER} />
+      {[
+        { x: 440, y: 130, delay: 1 },
+        { x: 468, y: 280, delay: 2.2 },
+        { x: 300, y: 64, delay: 3.4 },
+      ].map((heart) => (
+        <path
+          key={heart.delay}
+          className="art-pop"
+          style={at(heart.delay)}
+          d={`M ${heart.x} ${heart.y} c -10 -18 -34 -6 -20 12 l 20 18 l 20 -18 c 14 -18 -10 -30 -20 -12 Z`}
+          fill={PAPER}
+        />
+      ))}
     </g>
   );
 }
@@ -119,8 +175,9 @@ function Messages({ t }: SceneProps) {
         { x: 140, y: 82, r: -10 },
         { x: 268, y: 164, r: 6 },
         { x: 150, y: 260, r: -4 },
-      ].map((e) => (
-        <g key={e.y} transform={`rotate(${e.r} ${e.x + 95} ${e.y + 60})`}>
+      ].map((e, n) => (
+        <g key={e.y} className="art-fly" style={at(n * 0.6)}>
+        <g transform={`rotate(${e.r} ${e.x + 95} ${e.y + 60})`}>
           <rect x={e.x} y={e.y} width="190" height="124" rx="16" fill={PAPER} />
           <path
             d={`M ${e.x + 14} ${e.y + 16} L ${e.x + 95} ${e.y + 70} L ${e.x + 176} ${e.y + 16}`}
@@ -131,11 +188,14 @@ function Messages({ t }: SceneProps) {
             strokeLinejoin="round"
           />
         </g>
+        </g>
       ))}
-      <rect x="344" y="66" width="110" height="62" rx="28" fill={INK} />
-      {[0, 1, 2].map((i) => (
-        <circle key={i} cx={375 + i * 24} cy="97" r="7" fill={PAPER} />
-      ))}
+      <g className="art-pop" style={at(2.4)}>
+        <rect x="344" y="66" width="110" height="62" rx="28" fill={INK} />
+        {[0, 1, 2].map((i) => (
+          <circle key={i} className="art-dot" style={at(i * 0.15)} cx={375 + i * 24} cy="97" r="7" fill={PAPER} />
+        ))}
+      </g>
     </g>
   );
 }
@@ -145,16 +205,20 @@ function Agent({ t }: SceneProps) {
   return (
     <g>
       <rect x="294" y="68" width="12" height="44" fill={INK} />
-      <circle cx="300" cy="62" r="16" fill={t.edge} />
+      <circle className="art-pulse" cx="300" cy="62" r="16" fill={t.edge} />
       <rect x="184" y="108" width="232" height="180" rx="54" fill={PAPER} />
       <rect x="214" y="150" width="172" height="86" rx="43" fill={INK} />
-      <circle cx="262" cy="193" r="15" fill={t.bg} />
-      <circle cx="338" cy="193" r="15" fill={t.bg} />
+      <circle className="art-blink" cx="262" cy="193" r="15" fill={t.bg} />
+      <circle className="art-blink" cx="338" cy="193" r="15" fill={t.bg} />
       <rect x="264" y="254" width="72" height="12" rx="6" fill={t.edge} />
-      <rect x="128" y="316" width="220" height="50" rx="25" fill={t.edge} />
-      <rect x="152" y="336" width="150" height="10" rx="5" fill={PAPER} />
-      <rect x="256" y="380" width="216" height="50" rx="25" fill={PAPER} />
-      <rect x="282" y="400" width="140" height="10" rx="5" fill={INK} opacity="0.35" />
+      <g className="art-rise" style={at(0.3)}>
+        <rect x="128" y="316" width="220" height="50" rx="25" fill={t.edge} />
+        <rect x="152" y="336" width="150" height="10" rx="5" fill={PAPER} />
+      </g>
+      <g className="art-rise" style={at(2.4)}>
+        <rect x="256" y="380" width="216" height="50" rx="25" fill={PAPER} />
+        <rect className="art-grow" style={at(2.8)} x="282" y="400" width="140" height="10" rx="5" fill={INK} opacity="0.35" />
+      </g>
     </g>
   );
 }
@@ -164,6 +228,7 @@ function Flow({ t }: SceneProps) {
   return (
     <g>
       <path
+        className="art-flow"
         d="M200 126 H330 Q390 126 390 186 V220 M390 220 Q390 270 330 270 H270 Q210 270 210 320 V350 M210 350 H390"
         fill="none"
         stroke={t.fg}
@@ -177,7 +242,7 @@ function Flow({ t }: SceneProps) {
         { x: 168, y: 308, fill: t.edge },
         { x: 348, y: 308, fill: PAPER },
       ].map((node, i) => (
-        <g key={i}>
+        <g key={i} className="art-light" style={at(i * 1.4)}>
           <rect x={node.x} y={node.y} width="84" height="84" rx="22" fill={node.fill} />
           <circle
             cx={node.x + 42}
@@ -198,7 +263,7 @@ function Rings({ t }: SceneProps) {
   return (
     <g fill="none" stroke={t.fg} strokeWidth="14">
       {[50, 100, 150].map((r) => (
-        <circle key={r} cx="300" cy="220" r={r} opacity={1 - r / 200} />
+        <circle key={r} className="art-wave" style={at(r / 100)} cx="300" cy="220" r={r} opacity={1 - r / 200} />
       ))}
     </g>
   );

@@ -12,6 +12,8 @@ export type AccordionItem = {
   tags?: string[];
   // Fills the panel; a photo or drawn artwork, cropped to fit.
   media: React.ReactNode;
+  // Shown along the top of the open panel.
+  overlay?: React.ReactNode;
   links?: { href: string; label: string; external?: boolean }[];
 };
 
@@ -33,11 +35,15 @@ export default function ImageAccordion({ items }: { items: AccordionItem[] }) {
         return (
           <li
             key={item.key}
+            // Lets the artwork animate only in the open panel.
+            data-play={open || undefined}
             onPointerEnter={(event) => {
               if (event.pointerType === "mouse") setOpenKey(item.key);
             }}
             className={`group relative min-w-0 scroll-mt-24 overflow-hidden rounded-3xl bg-ink text-white transition-[flex-grow,height] duration-700 ease-out-expo lg:h-auto lg:basis-0 ${
-              open ? "h-[30rem] lg:grow-[6]" : "h-20 lg:grow"
+              open
+                ? `${item.overlay ? "h-[36rem]" : "h-[30rem]"} lg:grow-[6]`
+                : "h-20 lg:grow"
             }`}
           >
             <div
@@ -58,6 +64,16 @@ export default function ImageAccordion({ items }: { items: AccordionItem[] }) {
                   : "from-black/70 via-black/30 to-black/20"
               }`}
             />
+
+            {item.overlay && (
+              <div
+                className={`pointer-events-none absolute inset-x-0 top-0 p-4 transition-opacity duration-300 sm:p-5 ${
+                  open ? "opacity-100 delay-300" : "opacity-0"
+                }`}
+              >
+                {item.overlay}
+              </div>
+            )}
 
             <button
               type="button"
@@ -108,7 +124,11 @@ export default function ImageAccordion({ items }: { items: AccordionItem[] }) {
                 {item.title}
               </h3>
               {item.text && (
-                <p className="mt-3 line-clamp-4 text-sm leading-6 text-white/80">
+                <p
+                  className={`mt-3 text-sm leading-6 text-white/80 ${
+                    item.overlay ? "line-clamp-2 lg:line-clamp-3" : "line-clamp-4"
+                  }`}
+                >
                   {item.text}
                 </p>
               )}

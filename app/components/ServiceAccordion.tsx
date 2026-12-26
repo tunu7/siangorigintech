@@ -6,7 +6,7 @@ import {
   type Sections,
 } from "@/lib/content-schema";
 import ImageAccordion from "./ImageAccordion";
-import ServiceArt from "./ServiceArt";
+import ServiceArt, { ServiceSteps } from "./ServiceArt";
 
 // The service catalogue as picture panels. `from` is the page it sits on,
 // recorded with any enquiry started from it.
@@ -34,6 +34,7 @@ export default function ServiceAccordion({
         text: service.description || service.summary,
         tags: splitItems(service.items).slice(0, 3),
         media: <ServiceArt icon={service.icon} index={index} />,
+        overlay: <ServiceSteps icon={service.icon} />,
         links: [
           { href: `/services/${slug}`, label: "Full details" },
           {
